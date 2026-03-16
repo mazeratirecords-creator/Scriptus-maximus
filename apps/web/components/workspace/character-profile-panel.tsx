@@ -64,20 +64,22 @@ export function CharacterProfilePanel({
 
   if (!character) {
     return (
-      <Card className="p-4">
-        <div className="text-sm text-neutral-400">Select a character from the sidebar.</div>
+      <Card variant="workspace" className="p-4">
+        <div className="sm-body">
+          Select a character from the sidebar.
+        </div>
       </Card>
     );
   }
 
   return (
-    <Card className="p-4">
+    <Card variant="imperial" className="p-4">
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold">Master Character Profile</h3>
-          <div className="text-xs text-neutral-400">Appears in: scene references coming next</div>
+          <div className="sm-h3">Master Character Profile</div>
+          <div className="sm-meta">Appears in: scene references coming next</div>
         </div>
-        <Button onClick={() => onSave(form)} disabled={isSaving}>
+        <Button variant="primary" onClick={() => onSave(form)} disabled={isSaving}>
           {isSaving ? "Saving..." : "Save"}
         </Button>
       </div>
@@ -96,16 +98,16 @@ export function CharacterProfilePanel({
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button>Fill from prompt</Button>
-        <Button>Lock Character</Button>
-        <Button>Propose Revision</Button>
-        <Button>Run Character Drift Check</Button>
-        <Button>View Dependencies</Button>
-        <Button>View Version History</Button>
-        <Button>Generate Image</Button>
-        <Button>Compare With Existing</Button>
-        <Button>Save as Draft</Button>
-        <Button>Approve Draft</Button>
+        <Button variant="ghost">Fill from prompt</Button>
+        <Button variant="canon">Lock Character</Button>
+        <Button variant="system">Propose Revision</Button>
+        <Button variant="drift">Run Character Drift Check</Button>
+        <Button variant="ghost">View Dependencies</Button>
+        <Button variant="ghost">View Version History</Button>
+        <Button variant="primary">Generate Image</Button>
+        <Button variant="ghost">Compare With Existing</Button>
+        <Button variant="system">Save as Draft</Button>
+        <Button variant="canon">Approve Draft</Button>
       </div>
     </Card>
   );

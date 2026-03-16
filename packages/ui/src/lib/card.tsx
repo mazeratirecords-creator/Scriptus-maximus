@@ -1,13 +1,28 @@
 import type { HTMLAttributes } from "react";
 
+type CardVariant =
+  | "workspace"
+  | "imperial"
+  | "archive"
+  | "threat"
+  | "container";
+
+const VARIANT_CLASS: Record<CardVariant, string> = {
+  workspace: "sm-card-workspace",
+  imperial: "sm-card-imperial",
+  archive: "sm-card-archive",
+  threat: "sm-card-threat",
+  container: "sm-card-container",
+};
+
 export function Card({
   className = "",
+  variant = "workspace",
   ...props
-}: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={`rounded-2xl border border-white/10 bg-neutral-900/50 ${className}`}
-      {...props}
-    />
-  );
+}: HTMLAttributes<HTMLDivElement> & {
+  variant?: CardVariant;
+}) {
+  const baseClass = VARIANT_CLASS[variant] ?? VARIANT_CLASS.workspace;
+
+  return <div className={`${baseClass} ${className}`} {...props} />;
 }

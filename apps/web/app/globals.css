@@ -1,3 +1,357 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --sm-bg: #05070b;
+  --sm-bg-elevated: #080b12;
+  --sm-bg-panel: #0b0f18;
+  --sm-bg-panel-soft: #111624;
+  --sm-border-soft: rgba(226, 232, 240, 0.06);
+  --sm-border-strong: rgba(226, 232, 240, 0.16);
+  --sm-accent-gold: #c9a25b;
+  --sm-accent-gold-soft: rgba(201, 162, 91, 0.18);
+  --sm-accent-gold-strong: rgba(201, 162, 91, 0.42);
+  --sm-accent-blue: #4ea2ff;
+  --sm-accent-blue-soft: rgba(78, 162, 255, 0.18);
+  --sm-accent-crimson: #f25b5b;
+  --sm-accent-crimson-soft: rgba(242, 91, 91, 0.18);
+  --sm-text-strong: #f8f3e8;
+  --sm-text-soft: #a5b0c4;
+  --sm-text-muted: #6b7280;
+  --sm-radius-lg: 0.9rem;
+  --sm-radius-xl: 1.35rem;
+  --sm-radius-pill: 999px;
+  --sm-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+}
+
+@layer base {
+  body {
+    background: radial-gradient(circle at top, #141827 0, #05070b 52%, #020308 100%);
+    color: var(--sm-text-strong);
+  }
+}
+
+@layer components {
+  .sm-shell {
+    @apply min-h-screen text-sm antialiased;
+    background:
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.16), transparent 55%),
+      radial-gradient(circle at bottom right, rgba(78, 162, 255, 0.14), transparent 55%),
+      radial-gradient(circle at top, #141827 0, #05070b 52%, #020308 100%);
+  }
+
+  .sm-header {
+    @apply sticky top-0 z-40 border-b backdrop-blur-xl;
+    border-color: var(--sm-border-soft);
+    background:
+      linear-gradient(to right, rgba(10, 12, 20, 0.96), rgba(8, 10, 18, 0.96))
+      border-box;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04),
+      0 22px 45px rgba(0, 0, 0, 0.75);
+  }
+
+  .sm-header-inner {
+    @apply flex items-center justify-between gap-4 px-5 py-3;
+  }
+
+  .sm-header-logo-frame {
+    @apply flex items-center gap-3 rounded-full border px-3 py-1.5;
+    border-color: rgba(201, 162, 91, 0.3);
+    background:
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.22), transparent 55%),
+      rgba(5, 7, 12, 0.98);
+    box-shadow:
+      0 0 0 1px rgba(12, 16, 25, 0.9),
+      0 12px 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .sm-header-logo-wordmark {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-[rgba(248,243,232,0.88)];
+  }
+
+  .sm-header-actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .sm-header-status-row {
+    @apply flex items-center gap-2 text-[11px];
+    color: var(--sm-text-muted);
+  }
+
+  .sm-status-pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1;
+    background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(7, 10, 18, 0.95));
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  }
+
+  .sm-status-pill-label {
+    @apply uppercase tracking-[0.16em] text-[10px] text-[rgba(148,163,184,0.9)];
+  }
+
+  .sm-status-pill-value {
+    @apply text-xs font-medium text-[rgba(248,243,232,0.95)];
+  }
+
+  .sm-status-pill--aurelius {
+    border-color: var(--sm-accent-blue-soft);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.8),
+      0 0 32px rgba(78, 162, 255, 0.45);
+  }
+
+  .sm-status-pill--drift {
+    border-color: var(--sm-accent-crimson-soft);
+  }
+
+  .sm-sidebar {
+    @apply border-r p-4;
+    border-color: var(--sm-border-soft);
+    background:
+      linear-gradient(to bottom, rgba(8, 10, 16, 0.98), rgba(5, 7, 13, 0.98)),
+      radial-gradient(circle at top, rgba(201, 162, 91, 0.09), transparent 55%);
+  }
+
+  .sm-sidebar-section-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em];
+    color: rgba(209, 213, 219, 0.88);
+  }
+
+  .sm-sidebar-frame {
+    @apply rounded-[1.4rem] border p-3;
+    border-color: var(--sm-border-soft);
+    background:
+      linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(17, 24, 39, 0.92));
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+  }
+
+  .sm-sidebar-artwork {
+    @apply mb-3 aspect-[4/5] rounded-[1.1rem];
+    background:
+      radial-gradient(circle at top, rgba(201, 162, 91, 0.4), transparent 65%),
+      radial-gradient(circle at bottom, rgba(15, 23, 42, 0.9), #020308);
+    box-shadow:
+      inset 0 0 0 1px rgba(248, 250, 252, 0.08),
+      0 18px 40px rgba(0, 0, 0, 0.85);
+  }
+
+  .sm-nav-pill {
+    @apply w-full rounded-full px-3 py-2 text-left text-xs font-medium uppercase tracking-[0.16em];
+  }
+
+  .sm-nav-pill-active {
+    background:
+      linear-gradient(130deg, rgba(201, 162, 91, 0.24), rgba(201, 162, 91, 0.04));
+    box-shadow:
+      0 0 0 1px rgba(201, 162, 91, 0.5),
+      0 16px 40px rgba(0, 0, 0, 0.9);
+    color: var(--sm-text-strong);
+  }
+
+  .sm-nav-pill-idle {
+    background:
+      radial-gradient(circle at top, rgba(148, 163, 184, 0.16), transparent 70%),
+      rgba(15, 23, 42, 0.8);
+    color: rgba(209, 213, 219, 0.85);
+  }
+
+  .sm-nav-pill-idle:hover {
+    background:
+      radial-gradient(circle at top, rgba(201, 162, 91, 0.22), transparent 70%),
+      rgba(15, 23, 42, 0.9);
+  }
+
+  .sm-tab-chip {
+    @apply rounded-full px-4 py-2 text-sm font-medium;
+    background:
+      radial-gradient(circle at top, rgba(148, 163, 184, 0.16), transparent 70%),
+      rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8);
+  }
+
+  .sm-tab-chip-active {
+    background:
+      linear-gradient(135deg, rgba(201, 162, 91, 0.3), rgba(201, 162, 91, 0.06));
+    border-color: var(--sm-accent-gold-strong);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.9),
+      0 25px 60px rgba(0, 0, 0, 0.95);
+  }
+
+  .sm-main-panel {
+    @apply rounded-[1.6rem] border p-6;
+    border-color: var(--sm-border-soft);
+    background:
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.08), transparent 60%),
+      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.85), #020308);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95);
+  }
+
+  .sm-scroll-surface {
+    @apply max-h-[calc(100vh-180px)] overflow-y-auto;
+  }
+
+  .sm-input {
+    @apply w-full rounded-lg border px-3 py-2 text-sm outline-none transition;
+    border-color: rgba(148, 163, 184, 0.35);
+    background:
+      radial-gradient(circle at top, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.98));
+    color: var(--sm-text-strong);
+  }
+
+  .sm-input::placeholder {
+    color: rgba(148, 163, 184, 0.7);
+  }
+
+  .sm-input:focus-visible {
+    border-color: var(--sm-accent-gold-strong);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.95),
+      0 0 0 1px rgba(201, 162, 91, 0.8),
+      0 18px 35px rgba(0, 0, 0, 0.9);
+  }
+
+  .sm-input-ghost {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.4);
+    background:
+      repeating-linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.9) 6px,
+        rgba(24, 31, 49, 0.96) 6px,
+        rgba(24, 31, 49, 0.96) 12px
+      );
+  }
+
+  .sm-button {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition focus-visible:outline-none;
+    border-color: rgba(148, 163, 184, 0.45);
+    background:
+      radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+    color: rgba(248, 250, 252, 0.92);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85);
+  }
+
+  .sm-button-primary {
+    border-color: var(--sm-accent-gold-strong);
+    background:
+      linear-gradient(135deg, rgba(201, 162, 91, 0.32), rgba(15, 23, 42, 0.98));
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.98),
+      0 24px 55px rgba(0, 0, 0, 0.98);
+  }
+
+  .sm-button-system {
+    border-color: rgba(148, 163, 184, 0.5);
+  }
+
+  .sm-button-ghost {
+    border-color: rgba(148, 163, 184, 0.35);
+    background:
+      radial-gradient(circle at top, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9));
+  }
+
+  .sm-button-destructive {
+    border-color: var(--sm-accent-crimson-soft);
+    background:
+      linear-gradient(135deg, rgba(248, 113, 113, 0.22), rgba(15, 23, 42, 0.98));
+    color: rgba(254, 242, 242, 0.95);
+  }
+
+  .sm-button-canon {
+    border-color: var(--sm-accent-blue-soft);
+    background:
+      linear-gradient(135deg, rgba(78, 162, 255, 0.2), rgba(15, 23, 42, 0.98));
+  }
+
+  .sm-button-drift {
+    border-color: var(--sm-accent-crimson-soft);
+    background:
+      radial-gradient(circle at top, rgba(248, 113, 113, 0.3), rgba(15, 23, 42, 1));
+  }
+
+  .sm-button:hover {
+    filter: brightness(1.05);
+  }
+
+  .sm-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .sm-card-workspace {
+    @apply rounded-[1.3rem] border p-5;
+    border-color: var(--sm-border-soft);
+    background:
+      radial-gradient(circle at top left, rgba(148, 163, 184, 0.12), transparent 60%),
+      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.9), #020308);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.95);
+  }
+
+  .sm-card-imperial {
+    @apply rounded-[1.5rem] border p-6;
+    border-color: rgba(201, 162, 91, 0.5);
+    background:
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.18), transparent 60%),
+      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.98), #020308);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.9),
+      0 28px 70px rgba(0, 0, 0, 0.98);
+  }
+
+  .sm-card-archive {
+    @apply rounded-[1.4rem] border p-4;
+    border-style: double;
+    border-width: 3px;
+    border-color: rgba(148, 163, 184, 0.7);
+    background:
+      linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+  }
+
+  .sm-card-threat {
+    @apply rounded-[1.3rem] border p-4;
+    border-color: var(--sm-accent-crimson-soft);
+    background:
+      radial-gradient(circle at top left, rgba(248, 113, 113, 0.24), transparent 55%),
+      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.96), #020308);
+  }
+
+  .sm-card-container {
+    @apply rounded-[1.1rem] border p-3;
+    border-color: var(--sm-border-soft);
+    background:
+      linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+  }
+
+  .sm-h1 {
+    @apply text-2xl font-semibold tracking-[0.08em] uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  .sm-h2 {
+    @apply text-lg font-semibold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sm-h3 {
+    @apply text-sm font-semibold uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  .sm-meta {
+    @apply text-[11px] font-medium uppercase tracking-[0.18em];
+    color: var(--sm-text-muted);
+  }
+
+  .sm-body {
+    @apply text-sm leading-relaxed;
+    color: var(--sm-text-soft);
+  }
+}
+

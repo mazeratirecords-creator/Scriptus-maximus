@@ -30,10 +30,8 @@ export function MainTabs() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`rounded-xl px-4 py-2 text-sm font-medium ${
-              activeTab === tab.key
-                ? "bg-white/15 ring-1 ring-white/20"
-                : "bg-white/5 hover:bg-white/10"
+            className={`sm-tab-chip ${
+              activeTab === tab.key ? "sm-tab-chip sm-tab-chip-active" : ""
             }`}
           >
             {tab.label}

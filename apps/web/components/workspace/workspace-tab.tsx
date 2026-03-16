@@ -39,7 +39,9 @@ function SectionTitle({
 }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <div>
+        <div className="sm-h3">{title}</div>
+      </div>
       <div className="flex flex-wrap gap-2">{actions}</div>
     </div>
   );
@@ -818,25 +820,27 @@ export function WorkspaceTab() {
           title="Editor"
           actions={
             <>
-              <Button>Lock</Button>
-              <Button>Save</Button>
+              <Button variant="canon">Lock</Button>
+              <Button variant="primary">Save</Button>
             </>
           }
         />
-        <div className="mb-4 text-sm text-neutral-400">
-          Editor label: {activeSection}
+        <div className="mb-4 sm-meta">
+          Editor label · {activeSection}
         </div>
         {renderEditor()}
       </div>
 
       <div className="space-y-4">
-        <Card className="p-4">
+        <Card variant="workspace" className="p-4">
           <SectionTitle
             title="Revisions & Drift"
             actions={
               <>
-                <Button onClick={submitProposal}>Suggest change</Button>
-                <Button>Apply</Button>
+                <Button variant="primary" onClick={submitProposal}>
+                  Suggest change
+                </Button>
+                <Button variant="system">Apply</Button>
               </>
             }
           />
@@ -854,10 +858,10 @@ export function WorkspaceTab() {
           />
           <Textarea className="mb-3 min-h-20" placeholder="Override block" />
           <div className="mb-3 flex flex-wrap gap-2">
-            <Button>Compare diff</Button>
-            <Button>Request alternate proposal</Button>
-            <Button>Approve override</Button>
-            <Button>Reject proposal</Button>
+            <Button variant="ghost">Compare diff</Button>
+            <Button variant="ghost">Request alternate proposal</Button>
+            <Button variant="canon">Approve override</Button>
+            <Button variant="destructive">Reject proposal</Button>
           </div>
           <div className="space-y-2">
             {(project?.revisionProposals ?? []).slice(0, 5).map((proposal: { id: string; targetType: string; status: string; instruction: string; diffSummary?: string }) => (
@@ -865,12 +869,12 @@ export function WorkspaceTab() {
                 key={proposal.id}
                 className="rounded-xl bg-white/5 p-3 text-sm"
               >
-                <div className="font-medium">
+                <div className="sm-meta">
                   {proposal.targetType} · {proposal.status}
                 </div>
-                <div className="text-neutral-400">{proposal.instruction}</div>
+                <div className="sm-body">{proposal.instruction}</div>
                 {proposal.diffSummary && (
-                  <div className="mt-1 text-yellow-300">
+                  <div className="mt-1 text-xs text-yellow-300">
                     {proposal.diffSummary}
                   </div>
                 )}
@@ -896,7 +900,7 @@ export function WorkspaceTab() {
                     Apply
                   </Button>
                   <Button
-                    variant="danger"
+                    variant="destructive"
                     onClick={() =>
                       updateProposalStatus.mutate({
                         id: proposal.id,
@@ -912,7 +916,7 @@ export function WorkspaceTab() {
           </div>
         </Card>
 
-        <Card className="p-4">
+        <Card variant="workspace" className="p-4">
           <SectionTitle
             title="AI / Assets"
             actions={
@@ -942,7 +946,7 @@ export function WorkspaceTab() {
             placeholder="Asset or image prompt"
           />
           <div className="flex flex-wrap gap-2">
-            <Button
+            <Button variant="primary"
               onClick={() =>
                 generateAsset.mutate({
                   prompt: assetPrompt || "Concept art",
@@ -961,14 +965,16 @@ export function WorkspaceTab() {
           </div>
         </Card>
 
-        <Card className="p-4">
+        <Card variant="archive" className="p-4">
           <SectionTitle
             title="Drift Rules"
             actions={
               <>
-                <Button onClick={submitRule}>Save</Button>
-                <Button>Restore defaults</Button>
-                <Button>Test rule set</Button>
+                <Button variant="primary" onClick={submitRule}>
+                  Save
+                </Button>
+                <Button variant="ghost">Restore defaults</Button>
+                <Button variant="canon">Test rule set</Button>
               </>
             }
           />
@@ -990,10 +996,10 @@ export function WorkspaceTab() {
                 key={rule.id}
                 className="rounded-xl bg-white/5 p-3 text-sm"
               >
-                <div className="font-medium">
+                <div className="sm-meta">
                   {rule.scope} · priority {rule.priority}
                 </div>
-                <div className="text-neutral-300">{rule.ruleText}</div>
+                <div className="sm-body">{rule.ruleText}</div>
               </div>
             ))}
           </div>
@@ -1003,30 +1009,64 @@ export function WorkspaceTab() {
       <div className="space-y-4">
         <RevisionQueueDrawer projectId={projectId} />
         <DriftCenterDrawer projectId={projectId} />
-        <Card className="p-4">
+        <Card variant="container" className="p-4">
           <SectionTitle
             title="Project Overview"
             actions={<Button>Refresh overview</Button>}
           />
           <div className="grid gap-2 text-sm text-neutral-300">
-            <div>Project name: {project?.name ?? "None"}</div>
             <div>
-              Description: {project?.description ?? "No project selected"}
+              <span className="sm-meta">Project</span>
+              <div className="sm-body">{project?.name ?? "None"}</div>
             </div>
             <div>
-              Storyline:{" "}
-              {project?.storylineSummary?.summary ?? "No storyline yet"}
+              <span className="sm-meta">Description</span>
+              <div className="sm-body">
+                {project?.description ?? "No project selected"}
+              </div>
             </div>
-            <div>Characters: {project?.characters?.length ?? 0}</div>
-            <div>Scenes: {project?.scenes?.length ?? 0}</div>
-            <div>Locations: {project?.locations?.length ?? 0}</div>
-            <div>Relationships: {project?.relationships?.length ?? 0}</div>
-            <div>Tones: {project?.tones?.length ?? 0}</div>
             <div>
-              Script fragments: {project?.scriptFragments?.length ?? 0}
+              <span className="sm-meta">Storyline</span>
+              <div className="sm-body">
+                {project?.storylineSummary?.summary ?? "No storyline yet"}
+              </div>
             </div>
-            <div>Assets: {project?.assets?.length ?? 0}</div>
-            <div>AI jobs: {project?.aiJobs?.length ?? 0}</div>
+            <div>
+              <span className="sm-meta">Characters</span>
+              <div className="sm-body">{project?.characters?.length ?? 0}</div>
+            </div>
+            <div>
+              <span className="sm-meta">Scenes</span>
+              <div className="sm-body">{project?.scenes?.length ?? 0}</div>
+            </div>
+            <div>
+              <span className="sm-meta">Locations</span>
+              <div className="sm-body">{project?.locations?.length ?? 0}</div>
+            </div>
+            <div>
+              <span className="sm-meta">Relationships</span>
+              <div className="sm-body">
+                {project?.relationships?.length ?? 0}
+              </div>
+            </div>
+            <div>
+              <span className="sm-meta">Tones</span>
+              <div className="sm-body">{project?.tones?.length ?? 0}</div>
+            </div>
+            <div>
+              <span className="sm-meta">Script fragments</span>
+              <div className="sm-body">
+                {project?.scriptFragments?.length ?? 0}
+              </div>
+            </div>
+            <div>
+              <span className="sm-meta">Assets</span>
+              <div className="sm-body">{project?.assets?.length ?? 0}</div>
+            </div>
+            <div>
+              <span className="sm-meta">AI jobs</span>
+              <div className="sm-body">{project?.aiJobs?.length ?? 0}</div>
+            </div>
           </div>
         </Card>
       </div>

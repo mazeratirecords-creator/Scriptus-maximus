@@ -7,11 +7,11 @@ import { GlobalModals } from "@/components/modals/global-modals";
 
 export function AppShell() {
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100">
+    <div className="sm-shell">
       <GlobalHeader />
       <div className="grid grid-cols-[320px_1fr]">
         <Sidebar />
-        <main className="min-h-[calc(100vh-72px)] p-4">
+        <main className="min-h-[calc(100vh-72px)] p-6">
           <MainTabs />
         </main>
       </div>

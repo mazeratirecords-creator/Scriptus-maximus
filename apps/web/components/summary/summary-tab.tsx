@@ -5,7 +5,7 @@ import { Card } from "@canon-lock/ui/lib/card";
 export function SummaryTab() {
   return (
     <div className="space-y-4">
-      <Card className="max-h-[calc(100vh-160px)] overflow-y-auto p-6">
+      <Card variant="imperial" className="sm-scroll-surface">
         <div className="space-y-4 text-sm leading-relaxed text-neutral-200">
           <div>
             <h2 className="text-xl font-semibold">

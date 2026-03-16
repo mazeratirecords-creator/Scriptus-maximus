@@ -1,21 +1,41 @@
 import type { ButtonHTMLAttributes } from "react";
 
+type ButtonVariant =
+  | "default"
+  | "danger"
+  | "system"
+  | "primary"
+  | "ghost"
+  | "destructive"
+  | "canon"
+  | "drift";
+
+const VARIANT_CLASS: Record<ButtonVariant, string> = {
+  default: "sm-button sm-button-system",
+  system: "sm-button sm-button-system",
+  primary: "sm-button sm-button-primary",
+  ghost: "sm-button sm-button-ghost",
+  danger: "sm-button sm-button-destructive",
+  destructive: "sm-button sm-button-destructive",
+  canon: "sm-button sm-button-canon",
+  drift: "sm-button sm-button-drift",
+};
+
 export function Button({
   className = "",
   disabled,
-  variant,
+  variant = "default",
+  type = "button",
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "default" | "danger";
+  variant?: ButtonVariant;
 }) {
-  const variantClass =
-    variant === "danger"
-      ? "border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-200"
-      : "border-white/10 bg-white/5 hover:bg-white/10";
+  const variantClass = VARIANT_CLASS[variant] ?? VARIANT_CLASS.default;
+
   return (
     <button
-      type="button"
-      className={`rounded-lg border px-3 py-2 text-sm font-medium disabled:opacity-50 disabled:pointer-events-none ${variantClass} ${className}`}
+      type={type}
+      className={`${variantClass} ${className}`}
       disabled={disabled}
       {...props}
     />

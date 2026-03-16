@@ -1,21 +1,32 @@
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
-const baseClass = "w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-white/20 focus:outline-none";
+type InputVariant = "default" | "ghost";
+
+const baseClass = "sm-input";
+const ghostClass = "sm-input sm-input-ghost";
 
 export function Input({
   className = "",
+  variant = "default",
   ...props
-}: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={`${baseClass} ${className}`} {...props} />;
+}: InputHTMLAttributes<HTMLInputElement> & {
+  variant?: InputVariant;
+}) {
+  const resolved = variant === "ghost" ? ghostClass : baseClass;
+  return <input className={`${resolved} ${className}`} {...props} />;
 }
 
 export function Textarea({
   className = "",
+  variant = "default",
   ...props
-}: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  variant?: InputVariant;
+}) {
+  const resolved = variant === "ghost" ? ghostClass : baseClass;
   return (
     <textarea
-      className={`${baseClass} min-h-[80px] ${className}`}
+      className={`${resolved} min-h-[80px] ${className}`}
       {...props}
     />
   );

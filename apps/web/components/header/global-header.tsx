@@ -2,6 +2,7 @@
 
 import { useAppShellStore } from "@/stores/app-shell.store";
 import { useProjects } from "@/hooks/use-projects";
+import { Button } from "@canon-lock/ui/lib/button";
 
 const ACTIONS = [
   "Dashboard",
@@ -39,33 +40,73 @@ export function GlobalHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-white/5 backdrop-blur-xl">
-      <div className="flex items-center justify-between gap-4 px-4 py-3">
+    <header className="sm-header">
+      <div className="sm-header-inner">
         <div className="flex items-center gap-3">
+          <div className="sm-header-logo-frame">
           <img
             src="header-logo.png"
             alt="Scriptus Maximus"
-            className="h-24 w-auto object-contain"
+              className="h-9 w-auto object-contain"
+          />
+            <span className="sm-header-logo-wordmark">
+              Scriptus&nbsp;Maximus
+            </span>
+          </div>
+          <img
+            src="/ui/ornaments/laurel-divider.svg"
+            alt=""
+            className="hidden h-6 opacity-70 lg:block"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="sm-header-actions">
           {ACTIONS.map((action) => (
-            <button
+            <Button
               key={action}
               onClick={() => onAction(action)}
-              className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10"
+              variant={
+                action === "New project" ||
+                action === "Create from prompt" ||
+                action === "Dashboard"
+                  ? "primary"
+                  : "system"
+              }
             >
               {action}
-            </button>
+            </Button>
           ))}
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-neutral-400">
-          <span>Project: {projectName}</span>
-          <span>Save: Synced</span>
-          <span>Drift: {projectId ? "Monitoring" : "Idle"}</span>
-          <span>AI: Online</span>
+        <div className="sm-header-status-row">
+          <div className="sm-status-pill">
+            <span className="sm-status-pill-label">Project</span>
+            <span className="sm-status-pill-value">{projectName}</span>
+          </div>
+          <div className="sm-status-pill sm-status-pill--aurelius">
+            <img
+              src="/ui/aurelius/aurelius-glyph.svg"
+              alt=""
+              className="h-3 w-3 opacity-90"
+            />
+            <span className="sm-status-pill-label">Save</span>
+            <span className="sm-status-pill-value">Synced</span>
+          </div>
+          <div className="sm-status-pill sm-status-pill--drift">
+            <img
+              src="/ui/driftus/drift-sigil.svg"
+              alt=""
+              className="h-3 w-3 opacity-90"
+            />
+            <span className="sm-status-pill-label">Drift</span>
+            <span className="sm-status-pill-value">
+              {projectId ? "Monitoring" : "Idle"}
+            </span>
+          </div>
+          <div className="sm-status-pill sm-status-pill--aurelius">
+            <span className="sm-status-pill-label">AI</span>
+            <span className="sm-status-pill-value">Online</span>
+          </div>
         </div>
       </div>
     </header>

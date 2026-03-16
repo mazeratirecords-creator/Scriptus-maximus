@@ -1,73 +1,76 @@
 "use client";
 
+import { Button } from "@canon-lock/ui/lib/button";
+import { Card } from "@canon-lock/ui/lib/card";
+import { Input, Textarea } from "@canon-lock/ui/lib/input";
+
 export function AIAssistantTab() {
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/50 p-6">
+      <Card variant="imperial" className="p-6">
         <div className="mb-4 flex items-center gap-4">
           <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 ring-1 ring-white/10" />
           <div>
-            <h3 className="font-semibold">AI Assistant</h3>
-            <p className="text-sm text-neutral-400">Project prompt, character, scene, rewrite tools</p>
+            <div className="sm-h3">AI Assistant</div>
+            <p className="sm-body">
+              Project prompt, character, scene, rewrite tools
+            </p>
           </div>
         </div>
 
         <div className="mb-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-white/10 p-4">
-            <h4 className="mb-2 text-sm font-semibold">Project Prompt Generator</h4>
-            <textarea
-              className="mb-2 w-full rounded-lg bg-white/5 p-2 text-sm"
-              rows={3}
+          <Card variant="container" className="p-4">
+            <div className="sm-h3 mb-2">Project Prompt Generator</div>
+            <Textarea
+              className="mb-2 min-h-[80px]"
               placeholder="Paste or type project prompt…"
             />
             <div className="flex flex-wrap gap-2">
-              <button className="rounded-lg bg-white/10 px-2 py-1 text-xs">Generate project structure</button>
-              <button className="rounded-lg bg-white/10 px-2 py-1 text-xs">Save to draft</button>
+              <Button variant="primary">Generate project structure</Button>
+              <Button variant="ghost">Save to draft</Button>
             </div>
-          </div>
-          <div className="rounded-xl border border-white/10 p-4">
-            <h4 className="mb-2 text-sm font-semibold">Character Prompt Generator</h4>
-            <textarea
-              className="mb-2 w-full rounded-lg bg-white/5 p-2 text-sm"
-              rows={3}
+          </Card>
+          <Card variant="container" className="p-4">
+            <div className="sm-h3 mb-2">Character Prompt Generator</div>
+            <Textarea
+              className="mb-2 min-h-[80px]"
               placeholder="Character prompt…"
             />
             <div className="flex flex-wrap gap-2">
-              <button className="rounded-lg bg-white/10 px-2 py-1 text-xs">Generate character</button>
-              <button className="rounded-lg bg-white/10 px-2 py-1 text-xs">Save draft</button>
+              <Button variant="primary">Generate character</Button>
+              <Button variant="ghost">Save draft</Button>
             </div>
-          </div>
+          </Card>
         </div>
 
-        <div className="mb-4 rounded-xl border border-white/10 p-4">
-          <h4 className="mb-2 text-sm font-semibold">What do you need help with?</h4>
-          <textarea
-            className="mb-2 w-full rounded-lg bg-white/5 p-2 text-sm"
-            rows={2}
+        <Card variant="container" className="mb-4 p-4">
+          <div className="sm-h3 mb-2">What do you need help with?</div>
+          <Textarea
+            className="mb-2 min-h-[72px]"
             placeholder="Ask for suggestions…"
           />
           <div className="flex flex-wrap gap-2">
-            <button className="rounded-lg bg-white/10 px-3 py-1.5 text-sm">Get suggestion</button>
-            <button className="rounded-lg bg-white/10 px-3 py-1.5 text-sm">Copy prompt for ChatGPT</button>
+            <Button variant="primary">Get suggestion</Button>
+            <Button variant="ghost">Copy prompt for ChatGPT</Button>
           </div>
-        </div>
+        </Card>
 
         {/* Server-side OpenAI key is configured in apps/api/.env; no client field needed. */}
-      </div>
+      </Card>
 
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/50 p-4">
-        <h4 className="mb-2 text-sm font-semibold">AI Dialogue</h4>
+      <Card variant="workspace" className="p-4">
+        <div className="sm-h3 mb-2">AI Dialogue</div>
         <div className="mb-2 min-h-[120px] rounded-lg bg-white/5 p-3 text-sm text-neutral-400">
           Messages appear here
         </div>
         <div className="flex gap-2">
-          <input
-            className="flex-1 rounded-lg bg-white/5 p-2 text-sm focus:border-white/20 focus:outline-none"
+          <Input
+            className="flex-1"
             placeholder="Type a message…"
           />
-          <button className="rounded-lg bg-white/10 px-4 py-2 text-sm">Send</button>
+          <Button variant="primary">Send</Button>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

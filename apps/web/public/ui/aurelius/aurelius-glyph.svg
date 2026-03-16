@@ -1,0 +1,20 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10 4) rotate(90) scale(12)">
+      <stop stop-color="#F9F5EC" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#4EA2FF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#020617" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9A25B"/>
+      <stop offset="0.5" stop-color="#F9F5EC"/>
+      <stop offset="1" stop-color="#4EA2FF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="10" cy="10" r="9" fill="url(#bg)"/>
+  <circle cx="10" cy="10" r="8.25" stroke="url(#ring)" stroke-width="1.5" fill="none" stroke-opacity="0.95"/>
+  <path d="M6 14.2L9.4 5.5C9.55 5.12 9.76 4.85 10 4.85C10.24 4.85 10.45 5.12 10.6 5.5L14 14.2" stroke="#E5E7EB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.2 11H12.8" stroke="#FACC6B" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.95"/>
+  <path d="M5.4 8.4C6.1 7.8 6.7 7.2 7.1 6.5" stroke="#E5E7EB" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M14.6 8.4C13.9 7.8 13.3 7.2 12.9 6.5" stroke="#E5E7EB" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>
