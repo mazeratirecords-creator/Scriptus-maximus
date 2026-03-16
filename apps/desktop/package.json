@@ -1,0 +1,21 @@
+{
+  "name": "desktop",
+  "productName": "Scriptus Maximus",
+  "version": "0.0.1",
+  "description": "Scriptus Maximus desktop app",
+  "author": "Brandon Hughes",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build:web": "cd ../web && npm run build && cd ../desktop && rm -rf renderer && cp -r ../web/out renderer",
+    "build": "npx electron-packager . --platform=darwin --arch=arm64 --out=dist --overwrite --ignore=\"^/dist\" --icon=icons/icon.icns",
+    "prepare:dmg": "rm -rf dist/dmg-root && mkdir -p dist/dmg-root && cp -R \"dist/Scriptus Maximus-darwin-arm64/Scriptus Maximus.app\" \"dist/dmg-root/Scriptus Maximus.app\" && ln -sf /Applications dist/dmg-root/Applications",
+    "dmg": "hdiutil create -volname 'Scriptus Maximus' -srcfolder dist/dmg-root -ov -format UDZO dist/Scriptus-Maximus.dmg",
+    "build:dmg": "npm run build:web && npm run build && npm run prepare:dmg && npm run dmg"
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-packager": "^17.1.0"
+  }
+}

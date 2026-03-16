@@ -1,0 +1,32 @@
+{
+  "name": "canon-lock-ai",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "apps/desktop",
+    "packages/core",
+    "packages/database",
+    "packages/ui"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:desktop": "npm run dev --workspace=apps/desktop",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:generate": "npm run db:generate --workspace=packages/database",
+    "db:push": "npm run db:push --workspace=packages/database",
+    "db:studio": "npm run db:studio --workspace=packages/database"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.3.3"
+  },
+  "packageManager": "npm@10.2.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

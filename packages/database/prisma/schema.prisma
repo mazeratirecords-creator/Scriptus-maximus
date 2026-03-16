@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Project {
+  id                  String   @id @default(cuid())
+  name                String
+  description         String  @default("")
+  genre               String?
+  formatType          String? // film | series | short | other
+  tonePreset          String?
+  driftStrictness     String  @default("medium") // low | medium | high | strict
+  constitutionText    String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  artworkAssetId      String?
+
+  storylineSummary    StorylineSummary?
+  artworkAsset        Asset?           @relation("ProjectArtwork", fields: [artworkAssetId], references: [id])
+  characters          Character[]
+  locations           Location[]
+  relationships       Relationship[]
+  scenes              Scene[]
+  scriptFragments     ScriptFragment[]
+  tones               Tone[]
+  driftRules          DriftRule[]
+  driftAlerts         DriftAlert[]
+  revisionProposals   RevisionProposal[]
+  assets              Asset[]          @relation("ProjectAssets")
+  aiJobs              AiJob[]
+}
+
+model Character {
+  id                      String   @id @default(cuid())
+  projectId               String
+  name                    String
+  fullName                String?
+  aliases                 String[] @default([])
+  roleType                String?
+  playedBy                String?
+  age                     String?
+  dateOfBirth             String?
+  birthplace              String?
+  currentHomeBase         String?
+  height                  String?
+  weight                  String?
+  build                   String?
+  ethnicCulturalBackground String?
+  occupation              String?
+  secondaryRoles          String?
+  statusInStoryWorld      String?
+  personalityTraits       String?
+  temperament             String?
+  speechTone              String?
+  moralCode               String?
+  primaryMotivation       String?
+  secondaryMotivations    String?
+  internalConflict        String?
+  externalConflict        String?
+  strengths               String?
+  flaws                   String?
+  fearsVulnerabilities    String?
+  publicImage             String?
+  privateReality          String?
+  signatureLook           String?
+  faceLikeness            String?
+  wardrobeRules           String?
+  colorLanguage           String?
+  signatureAccessories    String?
+  movementPhysicality     String?
+  energyInRoom            String?
+  loyalties               String?
+  rivalsThreats           String?
+  featuredScenes          String?
+  keyStoryFunctions       String?
+  characterArc            String?
+  nonNegotiableCanonRules  String?
+  otherNotes              String?
+  cinematicDescription    String?  @db.Text
+  promptSource            String?  @db.Text
+  lockState               String   @default("unlocked")
+  draftState              String   @default("draft")
+  imageAssetId            String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  project                 Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  imageAsset              Asset?    @relation(fields: [imageAssetId], references: [id])
+  relationshipsFrom       Relationship[] @relation("FromCharacter")
+  relationshipsTo         Relationship[] @relation("ToCharacter")
+}
+
+model Location {
+  id                    String   @id @default(cuid())
+  projectId             String
+  name                  String
+  addressRegion         String?
+  visualDescription     String?  @db.Text
+  storyFunction         String?
+  associatedScenes      String?  @db.Text
+  atmosphere            String?
+  timeRelevance         String?
+  iconography           String?
+  nonNegotiableDetails  String?  @db.Text
+  notes                 String?  @db.Text
+  lockState             String   @default("unlocked")
+  imageAssetId          String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  imageAsset            Asset?   @relation(fields: [imageAssetId], references: [id])
+  scenes                Scene[]
+}
+
+model Relationship {
+  id              String   @id @default(cuid())
+  projectId       String
+  fromCharacterId String
+  toCharacterId  String
+  nature         String?
+  hiddenPressure String?  @db.Text
+  trust          Int?
+  conflict       Int?
+  loyalty        Int?
+  humorDynamic   Int?
+  notes          String?  @db.Text
+  lockState      String   @default("unlocked")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project        Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fromCharacter  Character @relation("FromCharacter", fields: [fromCharacterId], references: [id], onDelete: Cascade)
+  toCharacter    Character @relation("ToCharacter", fields: [toCharacterId], references: [id], onDelete: Cascade)
+}
+
+model Scene {
+  id            String   @id @default(cuid())
+  projectId     String
+  sceneNumber   Int
+  title         String
+  locationId    String?
+  purpose       String?
+  notes         String?  @db.Text
+  coreBeats     String?  @db.Text
+  toneMarkerIds String[] @default([])
+  characterIds  String[] @default([])
+  driftStatus   String   @default("pass") // pass | warning | blocked | overridden
+  lockState     String   @default("unlocked")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  project       Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  location      Location? @relation(fields: [locationId], references: [id])
+  scriptFragments ScriptFragment[]
+}
+
+model ScriptFragment {
+  id            String   @id @default(cuid())
+  projectId     String
+  sceneId       String?
+  fragmentType  String   // action | dialogue | transition | note | other
+  fragmentContent String @db.Text
+  source        String   @default("manual") // manual | ai | imported
+  approvalState String   @default("draft") // draft | approved | rejected
+  lockState     String   @default("unlocked")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  scene         Scene?   @relation(fields: [sceneId], references: [id])
+}
+
+model Tone {
+  id                    String   @id @default(cuid())
+  projectId             String
+  toneName              String
+  toneDescription       String?  @db.Text
+  appliesToSceneIds     String[] @default([])
+  humorWeight           Int?
+  threatWeight          Int?
+  emotionalWeight       Int?
+  realismWeight         Int?
+  languageNotes         String?
+  nonNegotiableToneRule String?  @db.Text
+  lockState             String   @default("unlocked")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model StorylineSummary {
+  id          String   @id @default(cuid())
+  projectId   String   @unique
+  summary     String   @db.Text
+  lockState   String   @default("unlocked")
+  driftStatus String   @default("pass")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model DriftRule {
+  id        String   @id @default(cuid())
+  projectId String
+  scope     String   // project | character | scene | screenplay | storyline | tone
+  ruleText  String   @db.Text
+  enabled   Boolean  @default(true)
+  priority  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model DriftAlert {
+  id         String   @id @default(cuid())
+  projectId  String
+  targetType String
+  targetId   String
+  severity   String   // info | warning | critical
+  category   String   // omission | compression | canon_conflict | dependency_conflict | tone_drift
+  message    String   @db.Text
+  blocked    Boolean  @default(false)
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model RevisionProposal {
+  id           String   @id @default(cuid())
+  projectId    String
+  targetType   String
+  targetId     String
+  instruction  String   @db.Text
+  proposedValue Json
+  diffSummary  String?  @db.Text
+  status       String   @default("pending") // pending | approved | rejected | applied | overridden
+  createdBy    String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Asset {
+  id                  String   @id @default(cuid())
+  projectId           String
+  linkedType          String?  // project | character | location | scene | marketing
+  linkedId            String?
+  kind                String   // artwork | character | location | poster | other
+  prompt              String   @db.Text
+  style               String?
+  realismLevel        String?
+  transparentBackground Boolean @default(false)
+  aspectRatio         String?
+  provider            String?
+  storageUrl          String
+  approved            Boolean  @default(false)
+  createdAt           DateTime @default(now())
+
+  project             Project   @relation("ProjectAssets", fields: [projectId], references: [id], onDelete: Cascade)
+  projectArtwork      Project?  @relation("ProjectArtwork")
+  characterImage      Character?
+  locationImage       Location?
+}
+
+model AiJob {
+  id        String   @id @default(cuid())
+  projectId String
+  kind      String
+  status    String   @default("queued") // queued | completed | failed
+  payload   Json?
+  result    Json?
+  error     String?  @db.Text
+  createdAt DateTime @default(now())
+
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
