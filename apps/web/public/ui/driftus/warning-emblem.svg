@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="we-g" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FACC6B" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#F97373" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7F1D1D" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer hexagonal frame -->
+  <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" fill="none" stroke="url(#we-g)" stroke-width="1.2"/>
+  <path d="M12 5L18 8.5V15.5L12 19L6 15.5V8.5L12 5Z" fill="#7F1D1D" fill-opacity="0.3"/>
+  <!-- Inner exclamation -->
+  <line x1="12" y1="8" x2="12" y2="14" stroke="#FEE2E2" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="12" cy="17" r="1.2" fill="#FEE2E2"/>
+</svg>

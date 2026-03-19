@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAppShellStore } from "@/stores/app-shell.store";
 import { useProject } from "@/hooks/use-project";
 import { Button } from "@canon-lock/ui/lib/button";
@@ -15,15 +15,21 @@ export function AIAssistantTab() {
 
   const [helpPrompt, setHelpPrompt] = useState("");
   const [chatInput, setChatInput] = useState("");
-  const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>(
-    [],
-  );
+  const [messages, setMessages] = useState<
+    Array<{ role: "user" | "assistant"; content: string }>
+  >([]);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof chatEndRef.current?.scrollIntoView === "function") {
+      chatEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages]);
 
   const projectContext = useMemo(() => {
     if (!project) return "";
-
     const lines: string[] = [];
     lines.push(`Project: ${project.name}`);
     if (project.description) lines.push(`Description: ${project.description}`);
@@ -31,7 +37,6 @@ export function AIAssistantTab() {
       lines.push("Storyline summary:");
       lines.push(project.storylineSummary.summary);
     }
-
     if (project.characters?.length) {
       lines.push("\nCharacters:");
       project.characters.slice(0, 10).forEach((c) => {
@@ -42,7 +47,6 @@ export function AIAssistantTab() {
         );
       });
     }
-
     if (project.relationships?.length) {
       lines.push("\nRelationships:");
       project.relationships.slice(0, 10).forEach((r) => {
@@ -51,14 +55,12 @@ export function AIAssistantTab() {
         );
       });
     }
-
     if (project.locations?.length) {
       lines.push("\nLocations:");
       project.locations.slice(0, 10).forEach((l) => {
         lines.push(`- ${l.name}${l.storyFunction ? ` | Function: ${l.storyFunction}` : ""}`);
       });
     }
-
     if (project.scenes?.length) {
       lines.push("\nScenes:");
       project.scenes.slice(0, 10).forEach((s) => {
@@ -67,14 +69,12 @@ export function AIAssistantTab() {
         );
       });
     }
-
     if (project.tones?.length) {
       lines.push("\nTones:");
       project.tones.slice(0, 10).forEach((t) => {
         lines.push(`- ${t.toneName}${t.toneDescription ? ` | ${t.toneDescription}` : ""}`);
       });
     }
-
     return lines.join("\n");
   }, [project]);
 
@@ -92,16 +92,15 @@ export function AIAssistantTab() {
     setCopied(false);
 
     if (!projectId) {
-      setError("Select a project first so AI can use your current project context.");
+      setError("Select a project first so AI can use your project context.");
       return;
     }
 
-    const userMessage = trimmed;
-    setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
+    setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
 
     try {
       const res = await ai.mutateAsync({
-        prompt: userMessage,
+        prompt: trimmed,
         projectContext: projectContext || undefined,
       });
       setMessages((prev) => [
@@ -131,67 +130,78 @@ export function AIAssistantTab() {
     }
   };
 
+  const handleChatSubmit = () => {
+    const text = chatInput;
+    setChatInput("");
+    runSuggest(text);
+  };
+
   return (
     <div className="space-y-6">
       <Card variant="imperial" className="p-6">
-        <div className="mb-4 flex items-center gap-4">
-          <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 ring-1 ring-white/10" />
+        <div className="mb-5 flex items-center gap-4">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--sm-accent-gold-soft)] bg-gradient-to-br from-[var(--sm-accent-gold-soft)] to-[var(--sm-accent-blue-soft)]">
+            <img
+              src="/ui/aurelius/aurelius-glyph.svg"
+              alt=""
+              className="h-8 w-8 opacity-90"
+            />
+          </div>
           <div>
-            <div className="sm-h3">AI Assistant</div>
+            <div className="sm-h3 font-roman">AI Assistant</div>
             <p className="sm-body">
-              Project prompt, character, scene, rewrite tools
+              Canon-safe project suggestions, character and scene tools.
             </p>
           </div>
         </div>
 
-        <div className="mb-4 grid gap-4 sm:grid-cols-2">
+        <div className="mb-5 grid gap-4 sm:grid-cols-2">
           <Card variant="container" className="p-4">
             <div className="sm-h3 mb-2">Project Prompt Generator</div>
             <Textarea
               className="mb-2 min-h-[80px]"
-              placeholder="Paste or type project prompt…"
+              placeholder="Paste or type project prompt..."
               disabled
             />
             <div className="flex flex-wrap gap-2">
-              <Button variant="primary" disabled>
-                Generate project structure
+              <Button variant="primary" disabled size="sm">
+                Generate project
               </Button>
-              <Button variant="ghost" disabled>
+              <Button variant="ghost" disabled size="sm">
                 Save to draft
               </Button>
             </div>
-            <div className="mt-2 text-xs text-neutral-500">
-              This generator is not wired in this build. Use the suggestion
-              prompt below.
+            <div className="mt-2 text-[10px] text-neutral-600">
+              Not wired yet. Use the suggestion prompt below.
             </div>
           </Card>
+
           <Card variant="container" className="p-4">
             <div className="sm-h3 mb-2">Character Prompt Generator</div>
             <Textarea
               className="mb-2 min-h-[80px]"
-              placeholder="Character prompt…"
+              placeholder="Character prompt..."
               disabled
             />
             <div className="flex flex-wrap gap-2">
-              <Button variant="primary" disabled>
+              <Button variant="primary" disabled size="sm">
                 Generate character
               </Button>
-              <Button variant="ghost" disabled>
+              <Button variant="ghost" disabled size="sm">
                 Save draft
               </Button>
             </div>
-            <div className="mt-2 text-xs text-neutral-500">
-              This generator is not wired in this build. Use the suggestion
-              prompt below.
+            <div className="mt-2 text-[10px] text-neutral-600">
+              Not wired yet. Use the suggestion prompt below.
             </div>
           </Card>
         </div>
 
-        <Card variant="container" className="mb-4 p-4">
+        <Card variant="container" className="p-4">
           <div className="sm-h3 mb-2">What do you need help with?</div>
           <Textarea
-            className="mb-2 min-h-[72px]"
-            placeholder="Ask for suggestions…"
+            className="mb-3 min-h-[72px]"
+            placeholder="Ask for suggestions about your story, characters, scenes..."
             value={helpPrompt}
             onChange={(e) => setHelpPrompt(e.target.value)}
           />
@@ -199,9 +209,10 @@ export function AIAssistantTab() {
             <Button
               variant="primary"
               onClick={() => runSuggest(helpPrompt)}
-              disabled={ai.isPending || !helpPrompt.trim()}
+              loading={ai.isPending}
+              disabled={!helpPrompt.trim()}
             >
-              {ai.isPending ? "Thinking…" : "Get suggestion"}
+              Get suggestion
             </Button>
             <Button
               variant="ghost"
@@ -218,54 +229,56 @@ export function AIAssistantTab() {
             </div>
           )}
         </Card>
-
-        {/* Server-side OpenAI key is configured in apps/api/.env; no client field needed. */}
       </Card>
 
       <Card variant="workspace" className="p-4">
-        <div className="sm-h3 mb-2">AI Dialogue</div>
-        <div className="mb-2 min-h-[120px] rounded-lg bg-white/5 p-3 text-sm">
+        <div className="sm-h3 mb-3 font-roman">AI Dialogue</div>
+        <div className="sm-card-container mb-3 max-h-[400px] min-h-[120px] overflow-y-auto p-3 text-sm">
           {messages.length === 0 ? (
-            <div className="text-neutral-500">
-              Ask a question above to get a canon-first suggestion.
+            <div className="flex h-full min-h-[100px] items-center justify-center text-[var(--sm-text-muted)]">
+              Ask a question above to start a conversation.
             </div>
           ) : (
             <div className="space-y-3">
               {messages.map((m, idx) => (
                 <div
                   key={`${m.role}-${idx}`}
-                  className={
+                  className={`rounded-xl p-3 ${
                     m.role === "user"
-                      ? "rounded-xl bg-white/5 p-3 text-neutral-100"
-                      : "rounded-xl bg-white/10 p-3 text-neutral-200"
-                  }
+                      ? "bg-[var(--sm-accent-blue-soft)] border border-[rgba(78,162,255,0.12)] text-[var(--sm-text-strong)]"
+                      : "bg-[var(--sm-accent-gold-soft)] border border-[rgba(201,162,91,0.12)] text-[var(--sm-text-strong)]"
+                  }`}
                 >
-                  <div className="text-xs text-neutral-400">
+                  <div className="mb-1 sm-meta">
                     {m.role === "user" ? "You" : "Scriptus Maximus AI"}
                   </div>
-                  <div className="mt-1 whitespace-pre-wrap">{m.content}</div>
+                  <div className="whitespace-pre-wrap text-sm text-[var(--sm-text-soft)]">{m.content}</div>
                 </div>
               ))}
+              <div ref={chatEndRef} />
             </div>
           )}
         </div>
         <div className="flex gap-2">
           <Input
             className="flex-1"
-            placeholder="Type a message…"
+            placeholder="Type a message..."
             value={chatInput}
             onChange={(e) => setChatInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && chatInput.trim()) {
+                e.preventDefault();
+                handleChatSubmit();
+              }
+            }}
           />
           <Button
             variant="primary"
-            onClick={() => {
-              const text = chatInput;
-              setChatInput("");
-              runSuggest(text);
-            }}
-            disabled={ai.isPending || !chatInput.trim()}
+            onClick={handleChatSubmit}
+            loading={ai.isPending}
+            disabled={!chatInput.trim()}
           >
-            {ai.isPending ? "Sending…" : "Send"}
+            Send
           </Button>
         </div>
       </Card>

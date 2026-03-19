@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { useAppShellStore } from "@/stores/app-shell.store";
 import { useProjects } from "@/hooks/use-projects";
 import { useProject } from "@/hooks/use-project";
@@ -17,14 +18,64 @@ import type { ProjectSection } from "@canon-lock/core";
 import { Button } from "@canon-lock/ui/lib/button";
 import { Input } from "@canon-lock/ui/lib/input";
 
-const SECTIONS: ProjectSection[] = [
-  "characters",
-  "relationships",
-  "locations",
-  "scenes",
-  "script",
-  "tones",
+const SECTIONS: { key: ProjectSection; label: string; icon: string; svgIcon?: string }[] = [
+  { key: "characters", label: "Characters", icon: "C", svgIcon: "/ui/icons/senate.svg" },
+  { key: "relationships", label: "Relationships", icon: "R", svgIcon: "/ui/icons/laurel.svg" },
+  { key: "locations", label: "Locations", icon: "L", svgIcon: "/ui/icons/column.svg" },
+  { key: "scenes", label: "Scenes", icon: "S", svgIcon: "/ui/icons/scroll.svg" },
+  { key: "script", label: "Script", icon: "F", svgIcon: "/ui/icons/quill.svg" },
+  { key: "tones", label: "Tones", icon: "T", svgIcon: "/ui/icons/shield.svg" },
 ];
+
+type ListItem = {
+  id: string;
+  name?: string;
+  title?: string;
+  toneName?: string;
+  nature?: string;
+  fragmentType?: string;
+  fragmentContent?: string;
+  fullName?: string;
+  roleType?: string;
+  cinematicDescription?: string;
+  purpose?: string;
+  notes?: string;
+  coreBeats?: string;
+  addressRegion?: unknown;
+  visualDescription?: unknown;
+  storyFunction?: unknown;
+  associatedScenes?: unknown;
+  atmosphere?: unknown;
+  nonNegotiableDetails?: unknown;
+  fromCharacterId?: unknown;
+  toCharacterId?: unknown;
+  hiddenPressure?: unknown;
+  trust?: unknown;
+  conflict?: unknown;
+  loyalty?: unknown;
+  humorDynamic?: unknown;
+  toneDescription?: unknown;
+  humorWeight?: unknown;
+  threatWeight?: unknown;
+  emotionalWeight?: unknown;
+  realismWeight?: unknown;
+  languageNotes?: unknown;
+  nonNegotiableToneRule?: unknown;
+  sceneId?: unknown;
+  source?: unknown;
+};
+
+function getItemLabel(item: ListItem): string {
+  return (
+    item.name ??
+    item.title ??
+    item.toneName ??
+    item.nature ??
+    (item.fragmentType
+      ? `${item.fragmentType}: ${(item.fragmentContent ?? "").slice(0, 24)}...`
+      : "Item")
+  );
+}
 
 export function Sidebar() {
   const projectId = useAppShellStore((s) => s.projectId);
@@ -46,44 +97,8 @@ export function Sidebar() {
   const createTone = useCreateTone(projectId);
   const createFragment = useCreateScriptFragment(projectId);
 
-  type ListItem = {
-    id: string;
-    name?: string;
-    title?: string;
-    toneName?: string;
-    nature?: string;
-    fragmentType?: string;
-    fragmentContent?: string;
-    // optional fields used by duplicate flows
-    fullName?: string;
-    roleType?: string;
-    cinematicDescription?: string;
-    purpose?: string;
-    notes?: string;
-    coreBeats?: string;
-    addressRegion?: unknown;
-    visualDescription?: unknown;
-    storyFunction?: unknown;
-    associatedScenes?: unknown;
-    atmosphere?: unknown;
-    nonNegotiableDetails?: unknown;
-    fromCharacterId?: unknown;
-    toCharacterId?: unknown;
-    hiddenPressure?: unknown;
-    trust?: unknown;
-    conflict?: unknown;
-    loyalty?: unknown;
-    humorDynamic?: unknown;
-    toneDescription?: unknown;
-    humorWeight?: unknown;
-    threatWeight?: unknown;
-    emotionalWeight?: unknown;
-    realismWeight?: unknown;
-    languageNotes?: unknown;
-    nonNegotiableToneRule?: unknown;
-    sceneId?: unknown;
-    source?: unknown;
-  };
+  const [filterText, setFilterText] = useState("");
+
   const listMap: Record<string, ListItem[]> = {
     characters: (project?.characters ?? []) as ListItem[],
     relationships: (project?.relationships ?? []) as ListItem[],
@@ -92,26 +107,18 @@ export function Sidebar() {
     script: (project?.scriptFragments ?? []) as ListItem[],
     tones: (project?.tones ?? []) as ListItem[],
   };
+
   const currentList = listMap[activeSection] ?? [];
+  const filteredList = useMemo(() => {
+    if (!filterText.trim()) return currentList;
+    const q = filterText.toLowerCase();
+    return currentList.filter((item) =>
+      getItemLabel(item).toLowerCase().includes(q),
+    );
+  }, [currentList, filterText]);
+
   const selectedItem =
     currentList.find((item) => item.id === selectedObjectId) ?? null;
-
-  const getItemLabel = (item: {
-    name?: string;
-    title?: string;
-    toneName?: string;
-    nature?: string;
-    fragmentType?: string;
-    fragmentContent?: string;
-  }) =>
-    item.name ??
-    item.title ??
-    item.toneName ??
-    item.nature ??
-    (item.fragmentType
-      ? `${item.fragmentType}: ${(item.fragmentContent ?? "").slice(0, 24)}...`
-      : "Item");
-
   const canMutate = Boolean(projectId);
 
   const handleAdd = () => {
@@ -221,9 +228,7 @@ export function Sidebar() {
         name: `${selectedItem.name ?? "Character"} (Copy)`,
         fullName: selectedItem.fullName as string | undefined,
         roleType: selectedItem.roleType as string | undefined,
-        cinematicDescription: selectedItem.cinematicDescription as
-          | string
-          | undefined,
+        cinematicDescription: selectedItem.cinematicDescription as string | undefined,
       });
       return;
     }
@@ -299,14 +304,17 @@ export function Sidebar() {
     }
   };
 
+  const sectionMeta = SECTIONS.find((s) => s.key === activeSection);
+
   return (
-    <aside className="sm-sidebar">
+    <aside className="sm-sidebar flex h-full flex-col">
+      {/* Project dropdown */}
       <div className="mb-4">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="sm-sidebar-section-title">Projects</h2>
           <button
             type="button"
-            className="text-[11px] uppercase tracking-[0.2em] text-red-300 hover:text-red-200 disabled:opacity-40"
+            className="sm-button sm-button-destructive sm-button-sm"
             onClick={handleDeleteSelected}
             disabled={!canMutate || !selectedItem}
           >
@@ -315,6 +323,10 @@ export function Sidebar() {
         </div>
 
         <div className="sm-sidebar-frame">
+          {/* Artwork Upload with KEY IMAGE overlay */}
+          <div className="sm-meta mb-1 text-center text-[10px] text-[var(--sm-text-muted)]">
+            Artwork Upload
+          </div>
           <button
             type="button"
             className="sm-sidebar-artwork relative overflow-hidden"
@@ -324,8 +336,6 @@ export function Sidebar() {
           >
             {project?.artworkAsset ? (
               <span className="block h-full w-full bg-black/60">
-                {/* project artwork preview */}
-                {/* using native img tag to support data URLs */}
                 <img
                   src={project.artworkAsset.storageUrl}
                   alt="Project artwork"
@@ -333,10 +343,13 @@ export function Sidebar() {
                 />
               </span>
             ) : (
-              <span className="sm-meta text-xs text-neutral-400">
-                Click to upload artwork
+              <span className="flex h-full w-full items-center justify-center">
+                <span className="sm-meta text-xs text-neutral-500">
+                  Click to upload artwork
+                </span>
               </span>
             )}
+            <span className="sm-artwork-label">Key Image</span>
           </button>
           <input
             id="sm-artwork-input"
@@ -347,7 +360,6 @@ export function Sidebar() {
               const file = e.target.files?.[0];
               if (!file || !projectId) return;
               if (!file.type.startsWith("image/")) {
-                // simple client-side validation
                 alert("Please select an image file.");
                 return;
               }
@@ -362,48 +374,79 @@ export function Sidebar() {
                 }
               };
               reader.readAsDataURL(file);
-              // allow re-selecting the same file
               e.target.value = "";
             }}
           />
-          <select
-            className="sm-input text-xs"
-            value={projectId ?? ""}
-            onChange={(e) => setProjectId(e.target.value || undefined)}
-          >
-            <option value="">Active project</option>
-            {projects?.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
+
+          {/* Styled project dropdown */}
+          <div className="relative mt-2">
+            <select
+              className="sm-project-dropdown appearance-none pr-8"
+              value={projectId ?? ""}
+              onChange={(e) => setProjectId(e.target.value || undefined)}
+            >
+              <option value="">Select project...</option>
+              {projects?.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--sm-text-muted)]"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </div>
         </div>
       </div>
 
-      <div className="mb-4 space-y-2">
+      {/* Section pills — compact colored rounded pills */}
+      <div className="mb-4 flex flex-wrap gap-1.5">
         {SECTIONS.map((section) => (
           <button
-            key={section}
-            onClick={() => setActiveSection(section)}
+            key={section.key}
+            onClick={() => {
+              setActiveSection(section.key);
+              setFilterText("");
+            }}
             type="button"
-            className={`sm-nav-pill ${
-              activeSection === section
-                ? "sm-nav-pill-active"
-                : "sm-nav-pill-idle"
+            className={`sm-section-pill ${
+              activeSection === section.key ? "sm-section-pill-active" : ""
             }`}
           >
-            {section === "script" ? "Script" : section}
+            {section.label}
           </button>
         ))}
       </div>
 
-      <div className="sm-sidebar-frame">
-        <Input className="mb-2" placeholder="Filter or search" />
+      {/* Item list */}
+      <div className="sm-sidebar-frame flex-1 overflow-hidden">
+        {/* Search with icon */}
+        <div className="sm-search-wrap mb-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="sm-search-icon" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <Input
+            placeholder="Filter search..."
+            value={filterText}
+            onChange={(e) => setFilterText(e.target.value)}
+          />
+        </div>
+
+        {/* Action buttons as pills */}
         <div className="mb-2 flex gap-2">
           <Button
             className="flex-1 justify-center"
             variant="primary"
+            size="sm"
             type="button"
             onClick={handleAdd}
             disabled={!canMutate}
@@ -413,6 +456,7 @@ export function Sidebar() {
           <Button
             className="flex-1 justify-center"
             variant="ghost"
+            size="sm"
             type="button"
             onClick={handleDuplicate}
             disabled={!canMutate || !selectedItem}
@@ -420,22 +464,31 @@ export function Sidebar() {
             Duplicate
           </Button>
         </div>
-        <div className="space-y-2 text-sm text-neutral-300">
-          {currentList.length > 0 ? (
-            currentList.map((item) => (
+
+        {/* Item list with letter circle badges */}
+        <div className="max-h-[calc(100vh-580px)] space-y-1 overflow-y-auto text-sm">
+          {filteredList.length > 0 ? (
+            filteredList.map((item) => (
               <button
                 key={item.id}
                 onClick={() => selectObject(activeSection, item.id)}
-                className={`block w-full rounded-lg p-2 text-left ${
-                  selectedObjectId === item.id ? "bg-white/15" : "bg-white/5 hover:bg-white/10"
+                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+                  selectedObjectId === item.id
+                    ? "sm-nav-pill-active"
+                    : "sm-nav-pill-idle"
                 }`}
               >
-                {getItemLabel(item)}
+                <span className="sm-letter-badge">
+                  {sectionMeta?.icon ?? "?"}
+                </span>
+                <span className="truncate font-medium">{getItemLabel(item)}</span>
               </button>
             ))
           ) : (
-            <div className="rounded-lg bg-white/5 p-2">
-              No items yet
+            <div className="sm-empty-state py-6">
+              <span className="text-xs text-[var(--sm-text-muted)]">
+                {filterText ? "No matching items" : "No items yet"}
+              </span>
             </div>
           )}
         </div>

@@ -12,47 +12,67 @@ export function SummaryTab() {
 
   return (
     <div className="space-y-4">
-      <Card variant="imperial" className="p-5">
-        <div className="space-y-3 text-sm leading-relaxed text-neutral-200">
-          <div>
-            <h2 className="text-xl font-semibold">Project summary</h2>
-            <p className="sm-meta">
+      <Card variant="marble" className="p-6">
+        <div className="space-y-6 text-sm leading-relaxed">
+          {/* Header */}
+          <div className="border-b border-[rgba(184,134,11,0.2)] pb-4">
+            <h2 className="font-roman text-xl font-semibold tracking-[0.12em] uppercase text-[#b8860b]">
+              Project Summary
+              {project && (
+                <span className="text-[#6b5c3a]">
+                  : {project.name}
+                </span>
+              )}
+            </h2>
+            <p className="mt-1 text-xs tracking-[0.08em] text-[#8a7d6a]">
               This is the reference summary used to drive characters, scenes,
               locations, relationships, tones, and AI assistance.
             </p>
           </div>
 
           {!projectId && (
-            <p className="text-neutral-400">
+            <p className="text-neutral-600">
               Select or create a project in the left sidebar to see its
               summary.
             </p>
           )}
 
           {project && (
-            <>
+            <div className="space-y-5">
+              {/* Project Name */}
               <div>
-                <div className="sm-meta">Project</div>
-                <div className="sm-body text-base">{project.name}</div>
+                <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b8860b]">
+                  Project Name
+                </div>
+                <div className="font-roman text-lg font-semibold text-[#2d2a26]">
+                  {project.name}
+                </div>
               </div>
+
+              {/* Logline */}
               <div>
-                <div className="sm-meta">Logline / description</div>
-                <div className="sm-body">
+                <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b8860b]">
+                  Logline
+                </div>
+                <div className="text-[#4a4540]">
                   {project.description || "No description yet."}
                 </div>
               </div>
+
+              {/* Storyline Summary */}
               <div>
-                <div className="sm-meta">Storyline summary</div>
-                <div className="sm-body whitespace-pre-wrap">
+                <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b8860b]">
+                  Storyline Summary
+                </div>
+                <div className="whitespace-pre-wrap text-[#4a4540]">
                   {storyline ||
                     "No storyline summary yet. You can generate or edit this from the workspace."}
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
       </Card>
     </div>
   );
 }
-

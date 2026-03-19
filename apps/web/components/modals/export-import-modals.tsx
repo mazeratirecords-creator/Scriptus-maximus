@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAppShellStore } from "@/stores/app-shell.store";
 import { useProject } from "@/hooks/use-project";
 import { getApiUrl } from "@/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@canon-lock/ui/lib/button";
+import { Textarea } from "@canon-lock/ui/lib/input";
 
 type ProjectExportPayloadV1 = {
   version: 1;
@@ -15,14 +17,16 @@ type ProjectExportPayloadV1 = {
 function sanitizeFilenameBase(input: string | undefined | null): string {
   const raw = (input ?? "").trim();
   if (!raw) return "project";
-  // Replace reserved chars; remove control chars; collapse whitespace.
   const withoutControls = Array.from(raw)
     .filter((ch) => {
       const code = ch.charCodeAt(0);
       return !(code >= 0 && code < 32) && code !== 127;
     })
     .join("");
-  const cleaned = withoutControls.replace(/[\\/:*?"<>|]/g, "-").replace(/\s+/g, " ").trim();
+  const cleaned = withoutControls
+    .replace(/[\\/:*?"<>|]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
   return cleaned || "project";
 }
 
@@ -30,29 +34,46 @@ async function readFileAsText(file: File): Promise<string> {
   return await file.text();
 }
 
-interface SimpleModalProps {
+function ModalShell({
+  id,
+  title,
+  description,
+  children,
+}: {
   id: string;
   title: string;
   description: string;
   children: React.ReactNode;
-}
-
-function SimpleModal({ id, title, description, children }: SimpleModalProps) {
+}) {
   const closeModal = useAppShellStore((s) => s.closeModal);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal(id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [id, closeModal]);
+
+  const onBackdrop = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) closeModal(id);
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-xl">
+    <div
+      className="sm-modal-overlay"
+      onMouseDown={onBackdrop}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="sm-modal-panel max-w-lg p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <button
-            onClick={() => closeModal(id)}
-            className="rounded-lg p-1 text-neutral-400 hover:bg-white/10 hover:text-white"
-          >
+          <h2 className="sm-h2 font-roman">{title}</h2>
+          <Button variant="ghost" size="sm" onClick={() => closeModal(id)}>
             Close
-          </button>
+          </Button>
         </div>
-        <p className="mb-4 text-sm text-neutral-400">{description}</p>
+        <p className="mb-4 sm-body">{description}</p>
         {children}
       </div>
     </div>
@@ -91,30 +112,27 @@ export function ExportProjectModal() {
   };
 
   return (
-    <SimpleModal
+    <ModalShell
       id="export-project"
       title="Export Project"
-      description="Export the current Scriptus Maximus project as a portable JSON file."
+      description="Export the current project as a portable JSON file."
     >
       <div className="space-y-3">
-        <div className="rounded-xl bg-white/5 p-3 text-xs text-neutral-300">
-          This will download a JSON file containing the project record and
-          related entities. You can later re-import it on this machine or
-          another Scriptus Maximus instance.
+        <div className="sm-card-container p-3 text-xs text-[var(--sm-text-soft)]">
+          This downloads a JSON file containing the project and all related
+          entities. You can re-import it on any Scriptus Maximus instance.
         </div>
-        <button
+        <Button
+          variant="primary"
+          className="w-full justify-center"
           onClick={onExport}
-          disabled={!projectId || downloading}
-          className="w-full rounded-xl bg-white/10 px-4 py-2 text-sm font-medium hover:bg-white/20 disabled:opacity-40"
+          loading={downloading}
+          disabled={!projectId}
         >
-          {downloading
-            ? "Preparing export…"
-            : projectId
-              ? "Download project export"
-              : "Select a project first"}
-        </button>
+          {projectId ? "Download project export" : "Select a project first"}
+        </Button>
       </div>
-    </SimpleModal>
+    </ModalShell>
   );
 }
 
@@ -156,16 +174,20 @@ export function ImportProjectModal() {
       });
       const body = (await res.json().catch(() => null)) as
         | null
-        | { message?: string; error?: string; statusCode?: number; project?: { id: string; name: string } };
+        | {
+            message?: string;
+            error?: string;
+            statusCode?: number;
+            project?: { id: string; name: string };
+          };
       if (!res.ok) {
-        const msg =
-          body?.message
-            ? Array.isArray(body.message)
-              ? body.message.join("\n")
-              : String(body.message)
-            : body?.error
-              ? String(body.error)
-              : `Import failed (${res.status})`;
+        const msg = body?.message
+          ? Array.isArray(body.message)
+            ? body.message.join("\n")
+            : String(body.message)
+          : body?.error
+            ? String(body.error)
+            : `Import failed (${res.status})`;
         setError(msg);
         return;
       }
@@ -176,18 +198,20 @@ export function ImportProjectModal() {
         setProjectId(newProjectId);
         await qc.invalidateQueries({ queryKey: ["project", newProjectId] });
         setActiveTab("workspace");
-        setSuccess(`Imported "${body?.project?.name ?? "project"}" successfully.`);
+        setSuccess(
+          `Imported "${body?.project?.name ?? "project"}" successfully.`,
+        );
       } else {
         await qc.invalidateQueries({ queryKey: ["projects"] });
         setSuccess("Import succeeded.");
       }
 
       closeModal("import-project");
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
       setError(
-        error instanceof Error
-          ? error.message
+        err instanceof Error
+          ? err.message
           : "Import failed. Please verify the JSON payload.",
       );
     } finally {
@@ -196,10 +220,10 @@ export function ImportProjectModal() {
   };
 
   return (
-    <SimpleModal
+    <ModalShell
       id="import-project"
       title="Import Project"
-      description="Paste a previously exported Scriptus Maximus project JSON and import it into this workspace."
+      description="Paste exported JSON or upload a file to import a project."
     >
       <div className="space-y-3">
         {error && (
@@ -213,16 +237,20 @@ export function ImportProjectModal() {
           </div>
         )}
         <div className="flex items-center justify-between gap-2">
-          <div className="text-xs text-neutral-400">
-            Paste JSON or upload a <code className="text-neutral-200">.scriptus-project.json</code> file.
+          <div className="text-xs text-[var(--sm-text-muted)]">
+            Paste JSON or upload a{" "}
+            <code className="text-[var(--sm-text-soft)]">
+              .scriptus-project.json
+            </code>{" "}
+            file.
           </div>
-          <button
-            type="button"
-            className="rounded-xl bg-white/10 px-3 py-1.5 text-xs hover:bg-white/15"
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => fileInputRef.current?.click()}
           >
             Upload file
-          </button>
+          </Button>
           <input
             ref={fileInputRef}
             type="file"
@@ -235,62 +263,60 @@ export function ImportProjectModal() {
                 await loadFromFile(file);
               } catch (err) {
                 setError(
-                  err instanceof Error
-                    ? err.message
-                    : "Failed to read file.",
+                  err instanceof Error ? err.message : "Failed to read file.",
                 );
               } finally {
-                // allow re-uploading the same file
                 e.target.value = "";
               }
             }}
           />
         </div>
-        <textarea
-          className="h-48 w-full rounded-xl border border-white/10 bg-black/20 p-2 text-xs text-neutral-100"
+        <Textarea
+          className="min-h-[180px] font-mono text-xs"
           placeholder="Paste project JSON here"
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        <button
+        <Button
+          variant="primary"
+          className="w-full justify-center"
           onClick={onImport}
-          disabled={!hasInput || importing}
-          className="w-full rounded-xl bg-white/10 px-4 py-2 text-sm font-medium hover:bg-white/20 disabled:opacity-40"
+          loading={importing}
+          disabled={!hasInput}
         >
-          {importing ? "Importing…" : "Import project"}
-        </button>
+          Import project
+        </Button>
       </div>
-    </SimpleModal>
+    </ModalShell>
   );
 }
 
 export function ExportFolderModal() {
   return (
-    <SimpleModal
+    <ModalShell
       id="export-folder"
       title="Export Folder"
       description="Export project assets and scripts to a local folder."
     >
-      <div className="rounded-xl bg-white/5 p-3 text-xs text-neutral-300">
-        Folder-based export is currently only supported in the desktop
-        Electron app, where Scriptus Maximus can write to the filesystem.
+      <div className="sm-card-container p-3 text-xs text-[var(--sm-text-soft)]">
+        Folder-based export is currently only supported in the desktop Electron
+        app, where Scriptus Maximus can write to the filesystem.
       </div>
-    </SimpleModal>
+    </ModalShell>
   );
 }
 
 export function ImportFolderModal() {
   return (
-    <SimpleModal
+    <ModalShell
       id="import-folder"
       title="Import Folder"
       description="Import assets or scripts from a local folder."
     >
-      <div className="rounded-xl bg-white/5 p-3 text-xs text-neutral-300">
-        Folder-based import is currently only supported in the desktop
-        Electron app. Use project JSON import instead on the web.
+      <div className="sm-card-container p-3 text-xs text-[var(--sm-text-soft)]">
+        Folder-based import is currently only supported in the desktop Electron
+        app. Use project JSON import instead on the web.
       </div>
-    </SimpleModal>
+    </ModalShell>
   );
 }
-

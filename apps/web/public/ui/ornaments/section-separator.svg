@@ -1,0 +1,16 @@
+<svg width="240" height="16" viewBox="0 0 240 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ss-g" x1="0" y1="8" x2="240" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9A25B" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#C9A25B" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#F9F5EC" stop-opacity="0.8"/>
+      <stop offset="0.7" stop-color="#C9A25B" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#C9A25B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="10" y1="8" x2="100" y2="8" stroke="url(#ss-g)" stroke-width="0.6"/>
+  <line x1="140" y1="8" x2="230" y2="8" stroke="url(#ss-g)" stroke-width="0.6"/>
+  <!-- Center diamond -->
+  <path d="M120 3L126 8L120 13L114 8Z" fill="#C9A25B" fill-opacity="0.45"/>
+  <path d="M120 5L124 8L120 11L116 8Z" fill="#0B0F18" fill-opacity="0.7"/>
+</svg>

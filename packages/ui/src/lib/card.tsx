@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "react";
 type CardVariant =
   | "workspace"
   | "imperial"
+  | "marble"
   | "archive"
   | "threat"
   | "container";
@@ -10,6 +11,7 @@ type CardVariant =
 const VARIANT_CLASS: Record<CardVariant, string> = {
   workspace: "sm-card-workspace",
   imperial: "sm-card-imperial",
+  marble: "sm-card-marble",
   archive: "sm-card-archive",
   threat: "sm-card-threat",
   container: "sm-card-container",

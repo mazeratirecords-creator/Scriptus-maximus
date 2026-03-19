@@ -8,8 +8,7 @@ export default function DashboardLayout({
 }) {
   return (
     <QueryProvider>
-      <AppShell />
-      {children}
+      <AppShell>{children}</AppShell>
     </QueryProvider>
   );
 }

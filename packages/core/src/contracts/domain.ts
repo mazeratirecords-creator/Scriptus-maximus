@@ -160,7 +160,13 @@ export interface DriftAlert {
   targetType: string;
   targetId: string;
   severity: "info" | "warning" | "critical";
-  category: "omission" | "compression" | "canon_conflict" | "dependency_conflict" | "tone_drift";
+  category:
+    | "omission"
+    | "compression"
+    | "canon_conflict"
+    | "dependency_conflict"
+    | "tone_drift"
+    | "lock_violation";
   message: string;
   blocked: boolean;
   resolved: boolean;

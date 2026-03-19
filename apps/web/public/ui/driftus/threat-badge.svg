@@ -1,0 +1,14 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="tb-bg" cx="10" cy="10" r="9" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97373" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#7F1D1D" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+  </defs>
+  <circle cx="10" cy="10" r="9" fill="url(#tb-bg)"/>
+  <circle cx="10" cy="10" r="8" stroke="#F97373" stroke-width="0.8" stroke-opacity="0.5" fill="none"/>
+  <!-- Warning mark -->
+  <path d="M10 5L10 11" stroke="#FEE2E2" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="10" cy="14" r="1" fill="#FEE2E2" fill-opacity="0.9"/>
+</svg>

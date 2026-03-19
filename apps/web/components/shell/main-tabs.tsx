@@ -24,21 +24,22 @@ export function MainTabs() {
   const setActiveTab = useAppShellStore((s) => s.setActiveTab);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
+    <div className="relative space-y-4">
+      <nav className="sm-tab-underline-bar" aria-label="Main tabs">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             type="button"
-            className={`sm-tab-chip ${
-              activeTab === tab.key ? "sm-tab-chip-active" : "sm-tab-chip-idle"
+            className={`sm-tab-underline ${
+              activeTab === tab.key ? "sm-tab-underline-active" : ""
             }`}
+            aria-current={activeTab === tab.key ? "page" : undefined}
           >
             {tab.label}
           </button>
         ))}
-      </div>
+      </nav>
 
       {activeTab === "summary" && <SummaryTab />}
       {activeTab === "workspace" && <WorkspaceTab />}

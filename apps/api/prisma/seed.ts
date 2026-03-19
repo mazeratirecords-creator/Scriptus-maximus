@@ -75,6 +75,34 @@ async function main() {
           "Scene location must reference an existing project location or remain empty.",
         priority: 20,
       },
+      {
+        projectId: project.id,
+        scope: "character",
+        ruleText:
+          "Non-negotiable canon rules on a locked character are immutable — Aurelius enforces.",
+        priority: 15,
+      },
+      {
+        projectId: project.id,
+        scope: "tone",
+        ruleText:
+          "Tone threat weight swings of 40+ points trigger a Driftus warning.",
+        priority: 25,
+      },
+      {
+        projectId: project.id,
+        scope: "storyline",
+        ruleText:
+          "Locked storyline summaries may not be rewritten — Aurelius holds the narrative.",
+        priority: 12,
+      },
+      {
+        projectId: project.id,
+        scope: "project",
+        ruleText:
+          "AI-generated proposals must pass drift scan before application.",
+        priority: 5,
+      },
     ],
   });
 

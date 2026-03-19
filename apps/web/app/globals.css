@@ -12,6 +12,12 @@
   --sm-accent-gold: #c9a25b;
   --sm-accent-gold-soft: rgba(201, 162, 91, 0.18);
   --sm-accent-gold-strong: rgba(201, 162, 91, 0.42);
+  /* Roman marble theme */
+  --sm-marble-light: #f5f3ef;
+  --sm-marble-ivory: #e8e4dc;
+  --sm-marble-vein: rgba(248, 246, 241, 0.06);
+  --sm-bronze: #b8860b;
+  --sm-bronze-soft: rgba(184, 134, 11, 0.25);
   --sm-accent-blue: #4ea2ff;
   --sm-accent-blue-soft: rgba(78, 162, 255, 0.18);
   --sm-accent-crimson: #f25b5b;
@@ -34,21 +40,35 @@
 
 @layer components {
   .sm-shell {
-    @apply min-h-screen text-sm antialiased;
+    @apply relative min-h-screen text-sm antialiased;
     background:
-      radial-gradient(circle at top left, rgba(201, 162, 91, 0.16), transparent 55%),
-      radial-gradient(circle at bottom right, rgba(78, 162, 255, 0.14), transparent 55%),
-      radial-gradient(circle at top, #141827 0, #05070b 52%, #020308 100%);
+      linear-gradient(180deg, rgba(15, 13, 18, 0.98) 0%, transparent 25%),
+      radial-gradient(ellipse 100% 70% at 50% 0%, rgba(201, 162, 91, 0.14), transparent 45%),
+      radial-gradient(circle at top left, rgba(248, 246, 241, 0.03), transparent 40%),
+      radial-gradient(circle at bottom right, rgba(78, 162, 255, 0.08), transparent 45%),
+      radial-gradient(circle at top, #0d0c0f 0, #05070b 55%, #020308 100%);
+  }
+
+  .sm-shell::before {
+    content: "";
+    @apply pointer-events-none fixed inset-0 z-0;
+    background-image:
+      url("/ui/textures/marble-noise.svg"),
+      linear-gradient(rgba(248, 246, 241, 0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248, 246, 241, 0.012) 1px, transparent 1px);
+    background-size: 400px 400px, 72px 72px, 72px 72px;
+    background-blend-mode: overlay, normal, normal;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 15%, transparent 65%);
   }
 
   .sm-header {
     @apply sticky top-0 z-40 border-b backdrop-blur-xl;
-    border-color: var(--sm-border-soft);
+    border-color: rgba(201, 162, 91, 0.2);
     background:
-      linear-gradient(to right, rgba(10, 12, 20, 0.96), rgba(8, 10, 18, 0.96))
+      linear-gradient(to right, rgba(12, 10, 16, 0.97), rgba(8, 7, 12, 0.97))
       border-box;
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.04),
+      0 1px 0 rgba(201, 162, 91, 0.15),
       0 22px 45px rgba(0, 0, 0, 0.75);
   }
 
@@ -58,12 +78,13 @@
 
   .sm-header-logo-frame {
     @apply flex items-center gap-3 rounded-full border px-3 py-1.5;
-    border-color: rgba(201, 162, 91, 0.3);
+    border-color: rgba(201, 162, 91, 0.45);
     background:
-      radial-gradient(circle at top left, rgba(201, 162, 91, 0.22), transparent 55%),
-      rgba(5, 7, 12, 0.98);
+      linear-gradient(135deg, rgba(248, 246, 241, 0.08), transparent 40%),
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.28), transparent 55%),
+      rgba(8, 7, 12, 0.98);
     box-shadow:
-      0 0 0 1px rgba(12, 16, 25, 0.9),
+      0 0 0 1px rgba(201, 162, 91, 0.12),
       0 12px 30px rgba(0, 0, 0, 0.8);
   }
 
@@ -108,10 +129,11 @@
 
   .sm-sidebar {
     @apply border-r p-4;
-    border-color: var(--sm-border-soft);
+    border-color: rgba(201, 162, 91, 0.12);
     background:
-      linear-gradient(to bottom, rgba(8, 10, 16, 0.98), rgba(5, 7, 13, 0.98)),
-      radial-gradient(circle at top, rgba(201, 162, 91, 0.09), transparent 55%);
+      linear-gradient(180deg, rgba(12, 10, 16, 0.98) 0%, rgba(6, 5, 10, 0.98) 100%),
+      radial-gradient(circle at top left, rgba(248, 246, 241, 0.03), transparent 50%),
+      radial-gradient(circle at top, rgba(201, 162, 91, 0.1), transparent 55%);
   }
 
   .sm-sidebar-section-title {
@@ -121,19 +143,22 @@
 
   .sm-sidebar-frame {
     @apply rounded-[1.4rem] border p-3;
-    border-color: var(--sm-border-soft);
+    border-color: rgba(201, 162, 91, 0.25);
     background:
-      linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(17, 24, 39, 0.92));
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      linear-gradient(145deg, rgba(20, 18, 24, 0.9), rgba(14, 12, 18, 0.95));
+    box-shadow:
+      inset 0 1px 0 rgba(248, 246, 241, 0.04),
+      0 18px 45px rgba(0, 0, 0, 0.85);
   }
 
   .sm-sidebar-artwork {
-    @apply mb-3 aspect-[4/5] rounded-[1.1rem];
+    @apply mb-3 aspect-[4/5] rounded-[1.1rem] border;
+    border-color: rgba(201, 162, 91, 0.4);
     background:
-      radial-gradient(circle at top, rgba(201, 162, 91, 0.4), transparent 65%),
-      radial-gradient(circle at bottom, rgba(15, 23, 42, 0.9), #020308);
+      radial-gradient(circle at top, rgba(201, 162, 91, 0.3), transparent 60%),
+      radial-gradient(circle at bottom, rgba(30, 26, 35, 0.95), #0a080c);
     box-shadow:
-      inset 0 0 0 1px rgba(248, 250, 252, 0.08),
+      inset 0 0 0 1px rgba(248, 250, 252, 0.06),
       0 18px 40px rgba(0, 0, 0, 0.85);
   }
 
@@ -170,6 +195,7 @@
       rgba(15, 23, 42, 0.92);
     border: 1px solid rgba(148, 163, 184, 0.4);
     box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8);
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   }
 
   .sm-tab-chip-active {
@@ -181,13 +207,27 @@
       0 25px 60px rgba(0, 0, 0, 0.95);
   }
 
+  .sm-tab-chip-idle {
+    color: rgba(209, 213, 219, 0.85);
+  }
+
+  .sm-tab-chip-idle:hover {
+    background:
+      linear-gradient(135deg, rgba(201, 162, 91, 0.15), rgba(201, 162, 91, 0.03));
+    border-color: rgba(201, 162, 91, 0.3);
+    color: var(--sm-text-strong);
+  }
+
   .sm-main-panel {
     @apply rounded-[1.6rem] border p-6;
-    border-color: var(--sm-border-soft);
+    border-color: rgba(201, 162, 91, 0.22);
     background:
-      radial-gradient(circle at top left, rgba(201, 162, 91, 0.08), transparent 60%),
-      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.85), #020308);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95);
+      linear-gradient(160deg, rgba(22, 20, 26, 0.95), rgba(12, 10, 16, 0.98)),
+      radial-gradient(circle at top left, rgba(248, 246, 241, 0.04), transparent 50%),
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.1), transparent 60%);
+    box-shadow:
+      inset 0 1px 0 rgba(248, 246, 241, 0.05),
+      0 28px 70px rgba(0, 0, 0, 0.95);
   }
 
   .sm-scroll-surface {
@@ -204,6 +244,10 @@
 
   .sm-input::placeholder {
     color: rgba(148, 163, 184, 0.7);
+  }
+
+  .sm-input:hover {
+    border-color: rgba(148, 163, 184, 0.55);
   }
 
   .sm-input:focus-visible {
@@ -225,6 +269,11 @@
         rgba(24, 31, 49, 0.96) 6px,
         rgba(24, 31, 49, 0.96) 12px
       );
+  }
+
+  select.sm-input {
+    appearance: none;
+    cursor: pointer;
   }
 
   .sm-button {
@@ -284,24 +333,68 @@
     box-shadow: none;
   }
 
+  /* Marble CTA button - white marble pill per reference */
+  .sm-button-marble {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-roman text-sm font-semibold uppercase tracking-[0.2em] transition;
+    border: 1px solid rgba(201, 162, 91, 0.6);
+    background: linear-gradient(180deg, #f8f6f1 0%, #ebe8e0 100%);
+    color: #7c5c2a;
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.9),
+      0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .sm-button-marble:hover {
+    background: linear-gradient(180deg, #faf8f3 0%, #f0ede6 100%);
+    border-color: rgba(201, 162, 91, 0.8);
+  }
+
   .sm-card-workspace {
     @apply rounded-[1.3rem] border p-5;
-    border-color: var(--sm-border-soft);
+    border-color: rgba(201, 162, 91, 0.2);
     background:
-      radial-gradient(circle at top left, rgba(148, 163, 184, 0.12), transparent 60%),
-      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.9), #020308);
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.95);
+      linear-gradient(155deg, rgba(24, 22, 28, 0.95), rgba(14, 12, 18, 0.98)),
+      radial-gradient(circle at top left, rgba(248, 246, 241, 0.03), transparent 50%),
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.08), transparent 55%);
+    box-shadow:
+      inset 0 1px 0 rgba(248, 246, 241, 0.04),
+      0 22px 55px rgba(0, 0, 0, 0.95);
   }
 
   .sm-card-imperial {
     @apply rounded-[1.5rem] border p-6;
-    border-color: rgba(201, 162, 91, 0.5);
+    border-color: rgba(201, 162, 91, 0.45);
     background:
-      radial-gradient(circle at top left, rgba(201, 162, 91, 0.18), transparent 60%),
-      radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.98), #020308);
+      linear-gradient(155deg, rgba(28, 24, 32, 0.95), rgba(16, 14, 20, 0.98)),
+      radial-gradient(circle at top left, rgba(248, 246, 241, 0.05), transparent 45%),
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.18), transparent 55%);
     box-shadow:
+      inset 0 1px 0 rgba(248, 246, 241, 0.06),
       0 0 0 1px rgba(15, 23, 42, 0.9),
       0 28px 70px rgba(0, 0, 0, 0.98);
+  }
+
+  /* White Carrara marble card - Roman reference design */
+  .sm-card-marble {
+    @apply rounded-[1.2rem] border p-6 font-roman;
+    border: 1px solid rgba(201, 162, 91, 0.6);
+    background:
+      linear-gradient(165deg, #f8f6f1 0%, #ebe8e0 25%, #e5e2da 50%, #f0ede6 75%, #f5f3ee 100%);
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.8),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.06),
+      0 20px 50px rgba(0, 0, 0, 0.5);
+    color: #2d2a26;
+  }
+
+  .sm-card-marble .sm-meta,
+  .sm-card-marble .sm-h3 {
+    color: #b8860b;
+    font-weight: 600;
+  }
+
+  .sm-card-marble .sm-body {
+    color: #4a4540;
   }
 
   .sm-card-archive {
@@ -352,6 +445,316 @@
   .sm-body {
     @apply text-sm leading-relaxed;
     color: var(--sm-text-soft);
+  }
+
+  .sm-texture-marble {
+    background-image: url("/ui/textures/marble-noise.svg");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  .sm-texture-stone {
+    background-image: url("/ui/textures/stone-grain.svg");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  .sm-texture-engraved {
+    background-image: url("/ui/textures/engraved-border.svg");
+    background-repeat: repeat;
+    background-size: 8px 8px;
+  }
+
+  .sm-bg-panel-marble {
+    background-image: url("/ui/backgrounds/panel-marble.svg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .sm-bg-sidebar-stone {
+    background-image: url("/ui/backgrounds/sidebar-stone.svg");
+    background-size: cover;
+    background-position: top center;
+  }
+
+  /* Modal overlay — full-screen backdrop */
+  .sm-modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center;
+    background: rgba(2, 3, 8, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Modal panel — dark card with gold border */
+  .sm-modal-panel {
+    @apply relative w-full overflow-y-auto;
+    max-height: calc(100vh - 80px);
+    border-radius: var(--sm-radius-xl);
+    border: 1px solid rgba(201, 162, 91, 0.35);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201, 162, 91, 0.06), transparent 50%),
+      linear-gradient(160deg, rgba(18, 16, 22, 0.98), rgba(10, 8, 14, 0.99));
+    box-shadow: var(--sm-shadow-soft);
+  }
+
+  /* Dropdown menu */
+  .sm-dropdown {
+    @apply absolute z-50 mt-2 overflow-hidden;
+    border-radius: var(--sm-radius-lg);
+    border: 1px solid rgba(201, 162, 91, 0.3);
+    background:
+      linear-gradient(160deg, rgba(18, 16, 22, 0.98), rgba(10, 8, 14, 0.99));
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.9),
+      0 20px 50px rgba(0, 0, 0, 0.9);
+  }
+
+  .sm-dropdown-item {
+    @apply block w-full px-3.5 py-2.5 text-left text-xs font-medium uppercase tracking-[0.12em] transition-colors;
+    color: rgba(209, 213, 219, 0.85);
+  }
+
+  .sm-dropdown-item:hover {
+    background: rgba(201, 162, 91, 0.12);
+    color: var(--sm-text-strong);
+  }
+
+  /* Progress bar */
+  .sm-progress-track {
+    @apply h-1.5 w-full overflow-hidden rounded-full;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .sm-progress-fill {
+    @apply h-full rounded-full;
+    background: linear-gradient(90deg, var(--sm-accent-gold), var(--sm-bronze));
+    transition: width 0.35s ease;
+  }
+
+  /* Badges */
+  .sm-badge {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest;
+    border: 1px solid transparent;
+  }
+
+  .sm-badge-gold {
+    background: rgba(201, 162, 91, 0.15);
+    border-color: rgba(201, 162, 91, 0.4);
+    color: var(--sm-accent-gold);
+  }
+
+  .sm-badge-crimson {
+    background: rgba(242, 91, 91, 0.12);
+    border-color: rgba(242, 91, 91, 0.35);
+    color: var(--sm-accent-crimson);
+  }
+
+  /* Empty state */
+  .sm-empty-state {
+    @apply flex flex-col items-center justify-center gap-4 py-12 text-center;
+  }
+
+  /* Button size modifiers */
+  .sm-button-sm {
+    @apply px-2.5 py-1.5 text-[10px];
+  }
+
+  .sm-button-lg {
+    @apply px-5 py-3 text-sm;
+  }
+
+  /* Status pill — emerald/AI variant */
+  .sm-status-pill--emerald {
+    border-color: rgba(52, 211, 153, 0.3);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.8),
+      0 0 24px rgba(52, 211, 153, 0.3);
+  }
+
+  /* Scroll surface – Roman-themed scrollbar */
+  .sm-scroll-surface::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sm-scroll-surface::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sm-scroll-surface::-webkit-scrollbar-thumb {
+    background: rgba(201, 162, 91, 0.2);
+    border-radius: 999px;
+  }
+
+  .sm-scroll-surface::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 162, 91, 0.35);
+  }
+
+  /* ──────── Underline-style tabs ──────── */
+  .sm-tab-underline-bar {
+    @apply flex gap-1 border-b;
+    border-color: rgba(201, 162, 91, 0.15);
+  }
+
+  .sm-tab-underline {
+    @apply relative px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors;
+    color: var(--sm-text-muted);
+  }
+
+  .sm-tab-underline:hover {
+    color: var(--sm-text-soft);
+  }
+
+  .sm-tab-underline-active {
+    color: var(--sm-accent-gold);
+  }
+
+  .sm-tab-underline-active::after {
+    content: "";
+    @apply absolute bottom-0 left-2 right-2 h-[2px] rounded-full;
+    background: linear-gradient(90deg, var(--sm-accent-gold), var(--sm-bronze));
+  }
+
+  /* ──────── Colored section pill badges ──────── */
+  .sm-section-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] transition-colors;
+    background: rgba(20, 184, 166, 0.12);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    color: rgba(209, 213, 219, 0.9);
+  }
+
+  .sm-section-pill:hover {
+    background: rgba(20, 184, 166, 0.2);
+    border-color: rgba(20, 184, 166, 0.5);
+  }
+
+  .sm-section-pill-active {
+    background: rgba(20, 184, 166, 0.22);
+    border-color: rgba(20, 184, 166, 0.6);
+    color: var(--sm-text-strong);
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.15);
+  }
+
+  /* Letter circle badge on sidebar items */
+  .sm-letter-badge {
+    @apply flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold;
+    background: rgba(20, 184, 166, 0.18);
+    border: 1px solid rgba(20, 184, 166, 0.35);
+    color: rgba(20, 184, 166, 0.9);
+  }
+
+  /* ──────── Search input with icon ──────── */
+  .sm-search-wrap {
+    @apply relative;
+  }
+
+  .sm-search-wrap .sm-search-icon {
+    @apply pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2;
+    color: var(--sm-text-muted);
+  }
+
+  .sm-search-wrap .sm-input {
+    @apply pl-8;
+  }
+
+  /* ──────── Project dropdown styled ──────── */
+  .sm-project-dropdown {
+    @apply flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs font-medium transition;
+    border-color: rgba(201, 162, 91, 0.25);
+    background: linear-gradient(145deg, rgba(20, 18, 24, 0.9), rgba(14, 12, 18, 0.95));
+    color: var(--sm-text-strong);
+  }
+
+  .sm-project-dropdown:hover {
+    border-color: rgba(201, 162, 91, 0.45);
+  }
+
+  /* ──────── Landing page feature cards ──────── */
+  .sm-feature-card {
+    @apply relative overflow-hidden rounded-[1.2rem] border p-6;
+    border-color: rgba(201, 162, 91, 0.35);
+    background:
+      linear-gradient(165deg, rgba(248, 246, 241, 0.06), transparent 50%),
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.14), transparent 55%),
+      rgba(12, 10, 16, 0.95);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .sm-feature-card:hover {
+    border-color: rgba(201, 162, 91, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(201, 162, 91, 0.12),
+      0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ──────── Landing nav bar ──────── */
+  .sm-landing-nav {
+    @apply flex items-center justify-between border-b px-8 py-4;
+    border-color: rgba(201, 162, 91, 0.2);
+    background:
+      linear-gradient(to right, rgba(12, 10, 16, 0.97), rgba(8, 7, 12, 0.97));
+    backdrop-filter: blur(16px);
+  }
+
+  .sm-landing-nav-link {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors;
+    color: var(--sm-text-muted);
+  }
+
+  .sm-landing-nav-link:hover {
+    color: var(--sm-accent-gold);
+  }
+
+  /* ──────── Header logo expanded ──────── */
+  .sm-header-logo-expanded {
+    @apply flex items-center gap-3 rounded-full border px-4 py-2;
+    border-color: rgba(201, 162, 91, 0.45);
+    background:
+      linear-gradient(135deg, rgba(248, 246, 241, 0.08), transparent 40%),
+      radial-gradient(circle at top left, rgba(201, 162, 91, 0.28), transparent 55%),
+      rgba(8, 7, 12, 0.98);
+    box-shadow:
+      0 0 0 1px rgba(201, 162, 91, 0.12),
+      0 12px 30px rgba(0, 0, 0, 0.8);
+  }
+
+  /* ──────── Status badge (header right area) ──────── */
+  .sm-status-badge {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px];
+    border-color: rgba(148, 163, 184, 0.25);
+    background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(7, 10, 18, 0.95));
+    color: var(--sm-text-soft);
+  }
+
+  .sm-status-dot {
+    @apply h-2 w-2 rounded-full;
+  }
+
+  .sm-status-dot--green {
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+  }
+
+  .sm-status-dot--amber {
+    background: var(--sm-accent-gold);
+    box-shadow: 0 0 8px rgba(201, 162, 91, 0.5);
+  }
+
+  /* ──────── User avatar circle ──────── */
+  .sm-user-avatar {
+    @apply flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold uppercase;
+    background: linear-gradient(135deg, rgba(201, 162, 91, 0.3), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(201, 162, 91, 0.5);
+    color: var(--sm-accent-gold);
+  }
+
+  /* ──────── Sidebar artwork label overlay ──────── */
+  .sm-artwork-label {
+    @apply absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full px-3 py-0.5 text-[9px] font-bold uppercase tracking-[0.2em];
+    background: rgba(0, 0, 0, 0.65);
+    color: rgba(248, 246, 241, 0.8);
+    backdrop-filter: blur(4px);
   }
 }
 

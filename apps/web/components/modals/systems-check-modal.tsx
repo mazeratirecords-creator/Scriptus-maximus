@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "@canon-lock/ui/lib/button";
 
 interface SystemsCheckModalProps {
   onClose: () => void;
@@ -21,6 +22,14 @@ export function SystemsCheckModal({ onClose }: SystemsCheckModalProps) {
   const [results, setResults] = useState<Record<string, string>>({});
   const [run, setRun] = useState(false);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   const runCheck = () => {
     setRun(true);
     const next: Record<string, string> = {};
@@ -31,46 +40,51 @@ export function SystemsCheckModal({ onClose }: SystemsCheckModalProps) {
     setResults(next);
   };
 
+  const onBackdrop = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) onClose();
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-xl">
+    <div className="sm-modal-overlay" onMouseDown={onBackdrop} role="dialog" aria-modal="true">
+      <div className="sm-modal-panel max-w-lg p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Systems Check</h2>
-          <button
-            onClick={onClose}
-            className="rounded-lg p-1 text-neutral-400 hover:bg-white/10 hover:text-white"
-          >
+          <h2 className="sm-h2 font-roman">Systems Check</h2>
+          <Button variant="ghost" size="sm" onClick={onClose}>
             Close
-          </button>
+          </Button>
         </div>
-        <p className="mb-4 text-sm text-neutral-400">
-          Run embedded checks: DOM, storage, Electron bridge (if available), AI and image endpoints, file permissions, project storage.
+        <p className="mb-4 sm-body">
+          Run embedded checks: DOM, storage, Electron bridge (if available),
+          AI and image endpoints, file permissions, project storage.
         </p>
-        {run ? (
-          <ul className="mb-4 space-y-2">
+        {run && (
+          <ul className="mb-4 space-y-1.5">
             {CHECKS.map((c) => (
-              <li key={c.id} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-sm">
-                <span>{c.label}</span>
-                <span className={results[c.id] === "ok" ? "text-emerald-400" : "text-neutral-500"}>
-                  {results[c.id] ?? "—"}
+              <li
+                key={c.id}
+                className="sm-card-container flex items-center justify-between px-3 py-2 text-sm"
+              >
+                <span className="text-[var(--sm-text-soft)]">{c.label}</span>
+                <span
+                  className={
+                    results[c.id] === "ok"
+                      ? "text-emerald-400 font-semibold text-xs uppercase tracking-wider"
+                      : "text-[var(--sm-text-muted)] text-xs"
+                  }
+                >
+                  {results[c.id] ?? "--"}
                 </span>
               </li>
             ))}
           </ul>
-        ) : null}
+        )}
         <div className="flex justify-between">
-          <button
-            onClick={runCheck}
-            className="rounded-xl bg-white/10 px-4 py-2 text-sm"
-          >
+          <Button variant="system" onClick={runCheck}>
             {run ? "Run again" : "Run check"}
-          </button>
-          <button
-            onClick={onClose}
-            className="rounded-xl bg-white/15 px-4 py-2 text-sm font-medium"
-          >
+          </Button>
+          <Button variant="ghost" onClick={onClose}>
             Close
-          </button>
+          </Button>
         </div>
       </div>
     </div>

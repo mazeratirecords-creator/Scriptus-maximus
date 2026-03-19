@@ -406,7 +406,7 @@ export function WorkspaceTab() {
         <Card className="p-4">
           <div className="grid gap-3 md:grid-cols-2">
             <select
-              className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm"
+              className="sm-input"
               value={relationshipForm.fromCharacterId}
               onChange={(e) =>
                 setRelationshipForm((f) => ({
@@ -423,7 +423,7 @@ export function WorkspaceTab() {
               ))}
             </select>
             <select
-              className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm"
+              className="sm-input"
               value={relationshipForm.toCharacterId}
               onChange={(e) =>
                 setRelationshipForm((f) => ({
@@ -617,7 +617,7 @@ export function WorkspaceTab() {
         <Card className="p-4">
           <div className="grid gap-3 md:grid-cols-2">
             <select
-              className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm"
+              className="sm-input"
               value={fragmentForm.sceneId}
               onChange={(e) =>
                 setFragmentForm((f) => ({ ...f, sceneId: e.target.value }))
@@ -820,7 +820,10 @@ export function WorkspaceTab() {
           title="Editor"
           actions={
             <>
-              <Button variant="canon">Lock</Button>
+              <Button variant="canon" className="gap-1.5">
+                <img src="/ui/aurelius/canon-lock.svg" alt="" className="h-3.5 w-3.5" />
+                Lock
+              </Button>
               <Button variant="primary">Save</Button>
             </>
           }
@@ -860,14 +863,17 @@ export function WorkspaceTab() {
           <div className="mb-3 flex flex-wrap gap-2">
             <Button variant="ghost">Compare diff</Button>
             <Button variant="ghost">Request alternate proposal</Button>
-            <Button variant="canon">Approve override</Button>
+            <Button variant="canon" className="gap-1.5">
+                <img src="/ui/aurelius/canon-shield.svg" alt="" className="h-3.5 w-3.5" />
+                Approve override
+              </Button>
             <Button variant="destructive">Reject proposal</Button>
           </div>
           <div className="space-y-2">
             {(project?.revisionProposals ?? []).slice(0, 5).map((proposal: { id: string; targetType: string; status: string; instruction: string; diffSummary?: string }) => (
               <div
                 key={proposal.id}
-                className="rounded-xl bg-white/5 p-3 text-sm"
+                className="sm-card-container p-3 text-sm"
               >
                 <div className="sm-meta">
                   {proposal.targetType} · {proposal.status}
@@ -974,10 +980,17 @@ export function WorkspaceTab() {
                   Save
                 </Button>
                 <Button variant="ghost">Restore defaults</Button>
-                <Button variant="canon">Test rule set</Button>
+                <Button variant="canon" className="gap-1.5">
+                  <img src="/ui/aurelius/canon-shield.svg" alt="" className="h-3.5 w-3.5" />
+                  Test rule set
+                </Button>
               </>
             }
           />
+          <div className="mb-3 flex items-center gap-2 text-xs text-neutral-400">
+            <img src="/ui/driftus/warning-emblem.svg" alt="" className="h-4 w-4 opacity-60" />
+            <span>Rules enforced by the Aurelius Canon Protocol</span>
+          </div>
           <Input
             className="mb-3"
             value={driftRuleScope}
@@ -994,7 +1007,7 @@ export function WorkspaceTab() {
             {(project?.driftRules ?? []).map((rule: { id: string; scope: string; priority: number; ruleText: string }) => (
               <div
                 key={rule.id}
-                className="rounded-xl bg-white/5 p-3 text-sm"
+                className="sm-card-container p-3 text-sm"
               >
                 <div className="sm-meta">
                   {rule.scope} · priority {rule.priority}
@@ -1009,10 +1022,18 @@ export function WorkspaceTab() {
       <div className="space-y-4">
         <RevisionQueueDrawer projectId={projectId} />
         <DriftCenterDrawer projectId={projectId} />
+        <div className="flex justify-center opacity-25">
+          <img src="/ui/ornaments/section-separator.svg" alt="" className="h-3 w-full max-w-[200px]" aria-hidden />
+        </div>
         <Card variant="container" className="p-4">
           <SectionTitle
             title="Project Overview"
-            actions={<Button>Refresh overview</Button>}
+            actions={
+              <Button className="gap-1.5">
+                <img src="/ui/aurelius/advisory-badge.svg" alt="" className="h-3.5 w-3.5" />
+                Refresh overview
+              </Button>
+            }
           />
           <div className="grid gap-2 text-sm text-neutral-300">
             <div>

@@ -38,7 +38,7 @@ describe("AIAssistantTab", () => {
   it("shows idle state before any messages", () => {
     render(<AIAssistantTab />);
     expect(
-      screen.getByText(/ask a question above to get a canon-first suggestion/i),
+      screen.getByText(/ask a question above to start a conversation/i),
     ).toBeInTheDocument();
   });
 

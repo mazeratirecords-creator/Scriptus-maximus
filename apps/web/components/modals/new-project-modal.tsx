@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCreateProject } from "@/hooks/use-project-actions";
 import { useAppShellStore } from "@/stores/app-shell.store";
+import { Button } from "@canon-lock/ui/lib/button";
+import { Input, Textarea } from "@canon-lock/ui/lib/input";
 
 interface NewProjectModalProps {
   onClose: () => void;
@@ -13,6 +15,16 @@ export function NewProjectModal({ onClose }: NewProjectModalProps) {
   const [description, setDescription] = useState("");
   const setProjectId = useAppShellStore((s) => s.setProjectId);
   const createProject = useCreateProject();
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    nameRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const handleCreate = async () => {
     if (!name.trim()) return;
@@ -29,56 +41,60 @@ export function NewProjectModal({ onClose }: NewProjectModalProps) {
     }
   };
 
+  const onBackdrop = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) onClose();
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">New project</h2>
-          <button
-            onClick={onClose}
-            className="rounded-lg p-1 text-neutral-400 hover:bg-white/10 hover:text-white"
-          >
+    <div className="sm-modal-overlay" onMouseDown={onBackdrop} role="dialog" aria-modal="true">
+      <div className="sm-modal-panel max-w-lg p-6">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="sm-h2 font-roman">New project</h2>
+          <Button variant="ghost" size="sm" onClick={onClose}>
             Close
-          </button>
+          </Button>
         </div>
+
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-medium">Name (required)</label>
-            <input
+            <label className="sm-meta mb-1.5 block">
+              Name (required)
+            </label>
+            <Input
+              ref={nameRef}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm focus:border-white/20 focus:outline-none"
               placeholder="Project name"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleCreate();
+              }}
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Description</label>
-            <textarea
+            <label className="sm-meta mb-1.5 block">
+              Description
+            </label>
+            <Textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-white/5 p-4 text-sm focus:border-white/20 focus:outline-none"
-              rows={3}
-              placeholder="Brief description"
+              className="min-h-[100px]"
+              placeholder="Brief description of your project"
             />
           </div>
-          <div className="text-xs text-neutral-500">
-            Optional: genre, format type, tone preset, drift strictness (add in UI later).
-          </div>
         </div>
+
         <div className="mt-6 flex justify-end gap-2">
-          <button
-            onClick={onClose}
-            className="rounded-xl border border-white/10 px-4 py-2 text-sm"
-          >
+          <Button variant="ghost" onClick={onClose}>
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="primary"
             onClick={handleCreate}
-            disabled={!name.trim() || createProject.isPending}
-            className="rounded-xl bg-white/15 px-4 py-2 text-sm font-medium disabled:opacity-50"
+            loading={createProject.isPending}
+            disabled={!name.trim()}
           >
-            {createProject.isPending ? "Creating…" : "Create"}
-          </button>
+            Create
+          </Button>
         </div>
       </div>
     </div>

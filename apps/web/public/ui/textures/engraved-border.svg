@@ -1,0 +1,6 @@
+<svg width="8" height="8" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tileable engraved/hatched pattern -->
+  <line x1="0" y1="8" x2="8" y2="0" stroke="#C9A25B" stroke-width="0.3" stroke-opacity="0.15"/>
+  <line x1="-2" y1="6" x2="6" y2="-2" stroke="#C9A25B" stroke-width="0.3" stroke-opacity="0.08"/>
+  <line x1="2" y1="10" x2="10" y2="2" stroke="#C9A25B" stroke-width="0.3" stroke-opacity="0.08"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="csg-bg" cx="12" cy="12" r="10" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97373" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#7F1D1D" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="csg-crack" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FACC6B" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#F97373" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="10" fill="url(#csg-bg)"/>
+  <circle cx="12" cy="12" r="9" stroke="#F97373" stroke-width="1" stroke-opacity="0.4" fill="none" stroke-dasharray="3 2"/>
+  <!-- Corrupted triangle -->
+  <path d="M12 4L5 18H19L12 4Z" stroke="#FEE2E2" stroke-width="1" stroke-linejoin="round" fill="none" stroke-opacity="0.7"/>
+  <!-- Crack lines -->
+  <path d="M12 8L10 12L13 14L11 18" stroke="url(#csg-crack)" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M8 10L10 12" stroke="url(#csg-crack)" stroke-width="0.6" stroke-linecap="round" stroke-opacity="0.5"/>
+  <path d="M16 11L13 14" stroke="url(#csg-crack)" stroke-width="0.6" stroke-linecap="round" stroke-opacity="0.5"/>
+</svg>

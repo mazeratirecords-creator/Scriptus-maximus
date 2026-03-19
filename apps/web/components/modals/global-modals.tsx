@@ -23,7 +23,9 @@ export function GlobalModals() {
         <TutorialModal onClose={() => closeModal("tutorial")} />
       )}
       {modals["create-from-prompt"] && (
-        <CreateFromPromptModal onClose={() => closeModal("create-from-prompt")} />
+        <CreateFromPromptModal
+          onClose={() => closeModal("create-from-prompt")}
+        />
       )}
       {modals["new-project"] && (
         <NewProjectModal onClose={() => closeModal("new-project")} />

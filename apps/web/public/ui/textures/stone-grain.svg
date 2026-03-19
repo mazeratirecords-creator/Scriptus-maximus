@@ -1,0 +1,9 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="sg-noise">
+      <feTurbulence type="turbulence" baseFrequency="0.8 0.3" numOctaves="3" seed="5" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" filter="url(#sg-noise)" opacity="0.03"/>
+</svg>

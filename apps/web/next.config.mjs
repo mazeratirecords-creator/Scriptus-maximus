@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
-  assetPrefix: "./",
+  images: { unoptimized: true },
   transpilePackages: ["@canon-lock/core", "@canon-lock/ui", "@canon-lock/database"],
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
