@@ -30,9 +30,6 @@ export function GlobalHeader({ onToggleSidebar, sidebarOpen }: GlobalHeaderProps
   const openModal = useAppShellStore((s) => s.openModal);
   const setActiveTab = useAppShellStore((s) => s.setActiveTab);
   const { data: projects } = useProjects();
-  const project = projects?.find((p) => p.id === projectId);
-  const projectName = project?.name ?? "No project";
-
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -117,22 +114,14 @@ export function GlobalHeader({ onToggleSidebar, sidebarOpen }: GlobalHeaderProps
             aria-haspopup="dialog"
           >
             <Image
-              src="/assets/roman/logo/roman-crest.png"
+              src="/roman-eagle.png"
               alt="Scriptus Maximus"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-lg object-contain"
+              width={260}
+              height={100}
+              className="h-14 w-auto object-contain"
+              priority
             />
-            <span className="font-roman text-xs font-semibold tracking-[0.18em] uppercase text-[rgba(248,243,232,0.9)]">
-              Scriptus Maximus
-            </span>
           </button>
-
-          <img
-            src="/ui/ornaments/laurel-divider.svg"
-            alt=""
-            className="hidden h-6 opacity-70 lg:block"
-          />
         </div>
 
         {/* ── Center: Action buttons ── */}
@@ -198,22 +187,15 @@ export function GlobalHeader({ onToggleSidebar, sidebarOpen }: GlobalHeaderProps
           </div>
         </div>
 
-        {/* ── Right: Status badges + user avatar ── */}
+        {/* ── Right: Status indicators + user avatar ── */}
         <div className="hidden items-center gap-2 md:flex">
           <button
             type="button"
             className="sm-status-badge"
             onClick={() => setActiveTab("workspace")}
           >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--sm-text-muted)]">
-              Project:
-            </span>
-            <span className="font-medium text-[var(--sm-text-strong)]">
-              {projectName}
-            </span>
-            <span className="text-[10px] text-[var(--sm-text-muted)]">
-              (Saved 2m ago)
-            </span>
+            <span className={`sm-status-dot ${projectId ? "sm-status-dot--green" : "sm-status-dot--amber"}`} />
+            <span className="font-medium text-[var(--sm-text-strong)]">Project</span>
           </button>
 
           <button
@@ -221,19 +203,17 @@ export function GlobalHeader({ onToggleSidebar, sidebarOpen }: GlobalHeaderProps
             className="sm-status-badge"
             onClick={() => setActiveTab("ai-assistant")}
           >
-            <span className="sm-status-dot sm-status-dot--green" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--sm-text-muted)]">
-              Drift AI:
-            </span>
-            <span className="font-medium text-[var(--sm-text-strong)]">
-              {projectId ? "Ready" : "Idle"}
-            </span>
-            <span className="text-[10px] text-[var(--sm-text-muted)]">(v3.2)</span>
+            <span className={`sm-status-dot ${projectId ? "sm-status-dot--green" : "sm-status-dot--amber"}`} />
+            <span className="font-medium text-[var(--sm-text-strong)]">Drift AI</span>
           </button>
 
-          <div className="sm-user-avatar" aria-label="User avatar">
-            BH
-          </div>
+          <Image
+            src="/logo.png"
+            alt="S"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-lg object-contain"
+          />
 
           <button
             type="button"

@@ -708,7 +708,7 @@
 
   /* ──────── Header logo expanded ──────── */
   .sm-header-logo-expanded {
-    @apply flex items-center gap-3 rounded-full border px-4 py-2;
+    @apply flex items-center justify-center rounded-2xl border px-5 py-2;
     border-color: rgba(201, 162, 91, 0.45);
     background:
       linear-gradient(135deg, rgba(248, 246, 241, 0.08), transparent 40%),
@@ -717,6 +717,7 @@
     box-shadow:
       0 0 0 1px rgba(201, 162, 91, 0.12),
       0 12px 30px rgba(0, 0, 0, 0.8);
+    min-height: 56px;
   }
 
   /* ──────── Status badge (header right area) ──────── */

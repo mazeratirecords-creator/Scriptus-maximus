@@ -41,11 +41,12 @@ export class AiService {
   async suggest(input: { prompt: string; projectContext?: string }) {
     this.ensureConfigured();
 
-    let response: { output_text: string; id: string };
+    let outputText: string;
+    let responseId: string;
     try {
-      response = await this.client!.responses.create({
+      const completion = await this.client!.chat.completions.create({
         model: this.model,
-        input: [
+        messages: [
           {
             role: "system",
             content: AiService.SYSTEM_PROMPT,
@@ -56,6 +57,8 @@ export class AiService {
           },
         ],
       });
+      outputText = completion.choices[0]?.message?.content ?? "";
+      responseId = completion.id;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       // Common misconfig: invalid key. Keep message safe and actionable.
@@ -71,8 +74,8 @@ export class AiService {
 
     return {
       status: "ok",
-      outputText: response.output_text,
-      responseId: response.id,
+      outputText,
+      responseId,
       model: this.model,
     };
   }

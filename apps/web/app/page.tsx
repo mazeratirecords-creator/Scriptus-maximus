@@ -54,11 +54,11 @@ export default function HomePage() {
       <nav className="sm-landing-nav relative z-20">
         <div className="flex items-center gap-3">
           <Image
-            src="/assets/roman/logo/roman-crest.png"
+            src="/logo.png"
             alt="Scriptus Maximus"
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-lg object-contain"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-lg object-contain"
             priority
           />
           <span className="font-roman text-sm font-semibold tracking-[0.2em] uppercase text-[var(--sm-accent-gold)]">
@@ -81,11 +81,11 @@ export default function HomePage() {
       <div className="relative z-10 flex flex-col items-center px-6 pb-16 pt-20 sm:pt-28">
         <div className="flex justify-center">
           <Image
-            src="/assets/roman/logo/roman-crest.png"
-            alt="Scriptus Maximus Crest"
-            width={280}
-            height={280}
-            className="h-48 w-48 object-contain drop-shadow-2xl sm:h-64 sm:w-64 md:h-72 md:w-72"
+            src="/roman-eagle.png"
+            alt="Scriptus Maximus"
+            width={800}
+            height={500}
+            className="h-auto w-[360px] object-contain drop-shadow-2xl sm:w-[480px] md:w-[600px]"
             priority
           />
         </div>
