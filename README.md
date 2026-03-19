@@ -32,6 +32,16 @@ npm run dev:web
 # Open http://localhost:3000 → "Open Dashboard"
 ```
 
+### Type checking
+
+For the web app, you can run a dedicated typecheck pass:
+
+```bash
+npm run typecheck --workspace=apps/web
+# or, from the repo root
+npm run typecheck
+```
+
 ## Local URLs
 
 | App  | URL |
@@ -47,8 +57,11 @@ The web app calls the API at `NEXT_PUBLIC_API_URL` (default `http://localhost:30
   - `NEXT_PUBLIC_API_URL` — default `http://localhost:3001`. Omit for same-origin or override for production.
 - **API**  
   - `PORT` — default 3001  
-  - `DATABASE_URL` — PostgreSQL connection string (required for CRUD)  
-  - `OPENAI_API_KEY` — optional; required for AI suggestion/dialogue and image generation. No client-side key in production.
+  - `DATABASE_URL` — PostgreSQL connection string (required for CRUD), e.g. `postgresql://user:pass@localhost:5432/scriptus_maximus`  
+  - `DIRECT_URL` — optional direct connection string for migrations (Prisma)  
+  - `OPENAI_API_KEY` — optional; required for AI suggestion/dialogue and image generation. No client-side key in production.  
+  - `OPENAI_MODEL` — optional, defaults to `gpt-4.1-mini`  
+  - `OPENAI_IMAGE_MODEL` — optional, defaults to `gpt-image-1`
 
 ## Phase 2 features
 
@@ -61,6 +74,8 @@ The web app calls the API at `NEXT_PUBLIC_API_URL` (default `http://localhost:30
 ## API routes (summary)
 
 - `GET/POST /projects`, `GET/PATCH/DELETE /projects/:id`
+- `GET /projects/:id/export` — download a versioned export payload
+- `POST /projects/import` — import a versioned export payload (creates a new project)
 - `GET/POST /characters` (list by `?projectId=`), `GET/PATCH/DELETE /characters/:id`
 - `GET/POST /scenes` (list by `?projectId=`), `GET/PATCH/DELETE /scenes/:id`
 - `GET/POST /drift-rules` (list by `?projectId=`), `PATCH/DELETE /drift-rules/:id`
@@ -69,6 +84,39 @@ The web app calls the API at `NEXT_PUBLIC_API_URL` (default `http://localhost:30
 - `POST /ai/suggestion`, `POST /ai/dialogue`, `GET /ai/status`
 - `POST /assets/generate`
 - `GET /system/check`, `GET /system/health`
+
+## Project export / import
+
+### Export payload shape
+
+`GET /api/projects/:id/export` returns:
+
+```json
+{
+  "version": 1,
+  "exportedAt": "2026-03-18T12:34:56.789Z",
+  "project": {
+    "...": "full project include graph"
+  }
+}
+```
+
+### Import support and limitations
+
+- The web UI supports **paste JSON** and **file upload** for `.scriptus-project.json`.
+- `POST /api/projects/import` currently **creates a new project from top-level project fields only**.
+  - It does **not** import related entities yet (characters, scenes, locations, tones, script fragments, drift rules, etc.).
+  - The API response includes `importedChildren: false` and a message explaining this.
+
+### Verification
+
+From the repo root:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
 ## Next steps
 

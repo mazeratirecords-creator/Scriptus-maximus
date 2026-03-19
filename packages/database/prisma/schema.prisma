@@ -20,7 +20,7 @@ model Project {
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
-  artworkAssetId      String?
+  artworkAssetId      String?  @unique
 
   storylineSummary    StorylineSummary?
   artworkAsset        Asset?           @relation("ProjectArtwork", fields: [artworkAssetId], references: [id])
@@ -87,7 +87,7 @@ model Character {
   promptSource            String?  @db.Text
   lockState               String   @default("unlocked")
   draftState              String   @default("draft")
-  imageAssetId            String?
+  imageAssetId            String?  @unique
   createdAt               DateTime @default(now())
   updatedAt               DateTime @updatedAt
 
@@ -111,7 +111,7 @@ model Location {
   nonNegotiableDetails  String?  @db.Text
   notes                 String?  @db.Text
   lockState             String   @default("unlocked")
-  imageAssetId          String?
+  imageAssetId          String?  @unique
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 

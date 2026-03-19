@@ -2,11 +2,11 @@
   "name": "@canon-lock/api",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "scripts": {
     "dev": "nest start --watch",
+    "dev:e2e": "PORT=3101 nest start --watch",
     "build": "nest build",
-    "start": "node dist/main.js",
+    "start": "node dist/src/main.js",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "db:generate": "cd ../../packages/database && npm run db:generate",
@@ -38,6 +38,7 @@
     "typescript": "^5.6.2"
   },
   "prisma": {
+    "schema": "../../packages/database/prisma/schema.prisma",
     "seed": "node --loader ts-node/esm prisma/seed.ts"
   }
 }

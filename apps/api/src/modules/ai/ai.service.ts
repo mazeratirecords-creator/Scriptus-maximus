@@ -25,20 +25,34 @@ export class AiService {
   async suggest(input: { prompt: string; projectContext?: string }) {
     this.ensureConfigured();
 
-    const response = await this.client!.responses.create({
-      model: this.model,
-      input: [
-        {
-          role: "system",
-          content:
-            "You are Scriptus Maximus, a canon-first screenplay assistant. Prefer safe, canon-preserving proposals and mention drift risks when relevant.",
-        },
-        {
-          role: "user",
-          content: `${input.projectContext ? `Project context:\n${input.projectContext}\n\n` : ""}${input.prompt}`,
-        },
-      ],
-    });
+    let response: { output_text: string; id: string };
+    try {
+      response = await this.client!.responses.create({
+        model: this.model,
+        input: [
+          {
+            role: "system",
+            content:
+              "You are Scriptus Maximus, a canon-first screenplay assistant. Prefer safe, canon-preserving proposals and mention drift risks when relevant.",
+          },
+          {
+            role: "user",
+            content: `${input.projectContext ? `Project context:\n${input.projectContext}\n\n` : ""}${input.prompt}`,
+          },
+        ],
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      // Common misconfig: invalid key. Keep message safe and actionable.
+      if (/Incorrect API key/i.test(message) || /invalid api key/i.test(message) || /401/i.test(message)) {
+        throw new InternalServerErrorException(
+          "OPENAI_API_KEY is invalid. Configure a valid server-side API key.",
+        );
+      }
+      throw new InternalServerErrorException(
+        `OpenAI request failed: ${message}`.slice(0, 500),
+      );
+    }
 
     return {
       status: "ok",

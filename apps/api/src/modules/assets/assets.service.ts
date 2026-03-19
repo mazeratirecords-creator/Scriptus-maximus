@@ -1,4 +1,8 @@
-import { Injectable, InternalServerErrorException } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  InternalServerErrorException,
+} from "@nestjs/common";
 import OpenAI from "openai";
 import { PrismaService } from "../../prisma/prisma.service";
 
@@ -74,6 +78,53 @@ export class AssetsService {
         approved: false,
       },
     });
+  }
+
+  async upload(body: {
+    projectId: string;
+    dataUrl: string;
+    filename?: string;
+  }) {
+    if (!body.projectId) {
+      throw new BadRequestException("projectId is required.");
+    }
+    if (typeof body.dataUrl !== "string" || !body.dataUrl.trim()) {
+      throw new BadRequestException("dataUrl is required.");
+    }
+    if (!body.dataUrl.startsWith("data:image/")) {
+      throw new BadRequestException("Only data:image/* uploads are supported.");
+    }
+    // Rough size guard: keep payloads reasonable (base64 overhead included)
+    if (body.dataUrl.length > 7_000_000) {
+      throw new BadRequestException(
+        "Image too large. Please upload a smaller image.",
+      );
+    }
+
+    const storageUrl = body.dataUrl;
+    const asset = await this.prisma.asset.create({
+      data: {
+        projectId: body.projectId,
+        linkedType: "project",
+        linkedId: body.projectId,
+        kind: "artwork",
+        prompt: body.filename ?? "Uploaded artwork",
+        style: null,
+        realismLevel: null,
+        transparentBackground: false,
+        aspectRatio: null,
+        provider: "upload",
+        storageUrl,
+        approved: true,
+      },
+    });
+
+    await this.prisma.project.update({
+      where: { id: body.projectId },
+      data: { artworkAssetId: asset.id },
+    });
+
+    return asset;
   }
 
   approve(id: string) {

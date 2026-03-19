@@ -3,8 +3,14 @@ const path = require("path");
 
 function createWindow() {
   const win = new BrowserWindow({
+    title: "Scriptus Maximus",
     width: 1400,
     height: 900,
+    minWidth: 1200,
+    minHeight: 720,
+    backgroundColor: "#020617",
+    autoHideMenuBar: true,
+    titleBarStyle: "hiddenInset",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,

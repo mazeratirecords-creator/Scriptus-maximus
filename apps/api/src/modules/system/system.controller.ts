@@ -1,7 +1,10 @@
 import { Controller, Get } from "@nestjs/common";
+import { PrismaService } from "../../prisma/prisma.service";
 
 @Controller("system")
 export class SystemController {
+  constructor(private readonly prisma: PrismaService) {}
+
   @Get("check")
   check() {
     return {
@@ -15,7 +18,15 @@ export class SystemController {
   }
 
   @Get("health")
-  health() {
-    return { status: "ok", timestamp: new Date().toISOString() };
+  async health() {
+    const timestamp = new Date().toISOString();
+    try {
+      await this.prisma.project.count();
+      return { status: "ok", timestamp, db: "ok" };
+    } catch (e) {
+      const message =
+        e instanceof Error ? e.message : "Database connection failed";
+      return { status: "degraded", timestamp, db: "error", error: message };
+    }
   }
 }

@@ -2,25 +2,53 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
+import type {
+  Asset,
+  Character,
+  DriftAlert,
+  DriftRule,
+  Location,
+  Project,
+  Relationship,
+  RevisionProposal,
+  Scene,
+  ScriptFragment,
+  StorylineSummary,
+  Tone,
+} from "@canon-lock/core";
+
+export type AiJob = {
+  id: string;
+  projectId: string;
+  kind: string;
+  status: "queued" | "completed" | "failed" | string;
+  payload?: unknown;
+  result?: unknown;
+  error?: string | null;
+  createdAt: string;
+};
+
+export type ProjectDetail = Project & {
+  characters?: Character[];
+  scenes?: Scene[];
+  locations?: Location[];
+  relationships?: Relationship[];
+  tones?: Tone[];
+  scriptFragments?: ScriptFragment[];
+  assets?: Asset[];
+  artworkAsset?: Asset | null;
+  aiJobs?: AiJob[];
+  storylineSummary?: StorylineSummary | null;
+  driftRules?: DriftRule[];
+  revisionProposals?: RevisionProposal[];
+  driftAlerts?: DriftAlert[];
+};
 
 export function useProject(projectId: string | undefined) {
   return useQuery({
     queryKey: ["project", projectId],
     queryFn: () =>
-      apiFetch<{
-        id: string;
-        name: string;
-        description?: string;
-        characters?: Array<Record<string, unknown>>;
-        scenes?: Array<Record<string, unknown>>;
-        locations?: Array<Record<string, unknown>>;
-        relationships?: Array<Record<string, unknown>>;
-        tones?: Array<Record<string, unknown>>;
-        storylineSummary?: { summary: string };
-        driftRules?: Array<Record<string, unknown>>;
-        revisionProposals?: Array<Record<string, unknown>>;
-        driftAlerts?: Array<Record<string, unknown>>;
-      }>(`/projects/${projectId}`),
+      apiFetch<ProjectDetail>(`/projects/${projectId}`),
     enabled: !!projectId,
   });
 }

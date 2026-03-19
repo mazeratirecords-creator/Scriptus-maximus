@@ -5,6 +5,13 @@ import { TutorialModal } from "./tutorial-modal";
 import { CreateFromPromptModal } from "./create-from-prompt-modal";
 import { NewProjectModal } from "./new-project-modal";
 import { SystemsCheckModal } from "./systems-check-modal";
+import {
+  ExportFolderModal,
+  ExportProjectModal,
+  ImportFolderModal,
+  ImportProjectModal,
+} from "./export-import-modals";
+import { AboutModal } from "./about-modal";
 
 export function GlobalModals() {
   const modals = useAppShellStore((s) => s.modals);
@@ -24,6 +31,11 @@ export function GlobalModals() {
       {modals["systems-check"] && (
         <SystemsCheckModal onClose={() => closeModal("systems-check")} />
       )}
+      {modals["about"] && <AboutModal onClose={() => closeModal("about")} />}
+      {modals["export-project"] && <ExportProjectModal />}
+      {modals["import-project"] && <ImportProjectModal />}
+      {modals["export-folder"] && <ExportFolderModal />}
+      {modals["import-folder"] && <ImportFolderModal />}
     </>
   );
 }

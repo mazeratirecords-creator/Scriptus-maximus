@@ -10,18 +10,14 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "declaration": true,
-    "declarationMap": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "baseUrl": ".",
     "paths": {
-      "@canon-lock/core": ["packages/core/src"],
-      "@canon-lock/core/*": ["packages/core/src/*"],
+      "@canon-lock/core": ["packages/core/dist"],
+      "@canon-lock/core/*": ["packages/core/dist/*"],
       "@canon-lock/ui": ["packages/ui/src"],
-      "@canon-lock/ui/*": ["packages/ui/src/*"],
-      "@canon-lock/database": ["packages/database/src/index.ts"],
-      "@canon-lock/database/*": ["packages/database/src/*"]
+      "@canon-lock/ui/*": ["packages/ui/src/*"]
     }
   },
   "exclude": ["node_modules", "dist", ".next"]

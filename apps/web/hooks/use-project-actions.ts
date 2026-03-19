@@ -235,6 +235,21 @@ export function useCreateAiJob(projectId?: string) {
   });
 }
 
+export function useAiSuggest() {
+  return useMutation({
+    mutationFn: (payload: { prompt: string; projectContext?: string }) =>
+      apiFetch<{
+        status: string;
+        outputText: string;
+        responseId: string;
+        model: string;
+      }>("/ai/suggest", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+  });
+}
+
 export function useGenerateAsset(projectId?: string) {
   const qc = useQueryClient();
   return useMutation({
@@ -242,6 +257,18 @@ export function useGenerateAsset(projectId?: string) {
       apiFetch("/assets/generate", {
         method: "POST",
         body: JSON.stringify({ ...payload, projectId: projectId! }),
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["project", projectId] }),
+  });
+}
+
+export function useUploadProjectArtwork(projectId?: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: { dataUrl: string; filename?: string }) =>
+      apiFetch("/assets/upload", {
+        method: "POST",
+        body: JSON.stringify({ projectId: projectId!, ...payload }),
       }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["project", projectId] }),
   });

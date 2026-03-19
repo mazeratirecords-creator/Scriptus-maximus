@@ -55,38 +55,38 @@ export function WorkspaceTab() {
 
   const selectedCharacter = useMemo(
     () =>
-      project?.characters?.find((item: Record<string, unknown>) => item.id === selectedObjectId) ??
+      project?.characters?.find((item) => item.id === selectedObjectId) ??
       project?.characters?.[0],
     [project?.characters, selectedObjectId],
   );
   const selectedScene = useMemo(
     () =>
-      project?.scenes?.find((item: Record<string, unknown>) => item.id === selectedObjectId) ??
+      project?.scenes?.find((item) => item.id === selectedObjectId) ??
       project?.scenes?.[0],
     [project?.scenes, selectedObjectId],
   );
   const selectedLocation = useMemo(
     () =>
-      project?.locations?.find((item: Record<string, unknown>) => item.id === selectedObjectId) ??
+      project?.locations?.find((item) => item.id === selectedObjectId) ??
       project?.locations?.[0],
     [project?.locations, selectedObjectId],
   );
   const selectedRelationship = useMemo(
     () =>
-      project?.relationships?.find((item: Record<string, unknown>) => item.id === selectedObjectId) ??
+      project?.relationships?.find((item) => item.id === selectedObjectId) ??
       project?.relationships?.[0],
     [project?.relationships, selectedObjectId],
   );
   const selectedTone = useMemo(
     () =>
-      project?.tones?.find((item: Record<string, unknown>) => item.id === selectedObjectId) ??
+      project?.tones?.find((item) => item.id === selectedObjectId) ??
       project?.tones?.[0],
     [project?.tones, selectedObjectId],
   );
-  const scriptFragments = (project as Record<string, unknown> | undefined)?.scriptFragments as Array<Record<string, unknown>> | undefined;
+  const scriptFragments = project?.scriptFragments;
   const selectedFragment = useMemo(
     () =>
-      scriptFragments?.find((item: Record<string, unknown>) => item.id === selectedObjectId) ??
+      scriptFragments?.find((item) => item.id === selectedObjectId) ??
       scriptFragments?.[0],
     [scriptFragments, selectedObjectId],
   );
@@ -139,7 +139,7 @@ export function WorkspaceTab() {
   const [instruction, setInstruction] = useState("");
   const [proposalJson, setProposalJson] = useState("{}");
   const [driftRuleText, setDriftRuleText] = useState("");
-  const [driftRuleScope, setDriftRuleScope] = useState(activeSection);
+  const [driftRuleScope, setDriftRuleScope] = useState<string>(activeSection);
   const [assetPrompt, setAssetPrompt] = useState("");
 
   useEffect(() => {
@@ -152,7 +152,7 @@ export function WorkspaceTab() {
         coreBeats: String(selectedScene.coreBeats ?? ""),
       });
     }
-  }, [selectedScene?.id]);
+  }, [selectedScene]);
 
   useEffect(() => {
     if (selectedLocation) {
@@ -167,7 +167,7 @@ export function WorkspaceTab() {
         notes: String(selectedLocation.notes ?? ""),
       });
     }
-  }, [selectedLocation?.id]);
+  }, [selectedLocation]);
 
   useEffect(() => {
     if (selectedRelationship) {
@@ -183,7 +183,7 @@ export function WorkspaceTab() {
         notes: String(selectedRelationship.notes ?? ""),
       });
     }
-  }, [selectedRelationship?.id]);
+  }, [selectedRelationship]);
 
   useEffect(() => {
     if (selectedTone) {
@@ -198,7 +198,7 @@ export function WorkspaceTab() {
         nonNegotiableToneRule: String(selectedTone.nonNegotiableToneRule ?? ""),
       });
     }
-  }, [selectedTone?.id]);
+  }, [selectedTone]);
 
   useEffect(() => {
     if (selectedFragment) {
@@ -209,7 +209,7 @@ export function WorkspaceTab() {
         source: String(selectedFragment.source ?? "manual"),
       });
     }
-  }, [selectedFragment?.id]);
+  }, [selectedFragment]);
 
   const createCharacter = useCreateCharacter(projectId);
   const updateCharacter = useUpdateCharacter(projectId);
@@ -416,7 +416,7 @@ export function WorkspaceTab() {
               }
             >
               <option value="">From</option>
-              {(project?.characters ?? []).map((character: Record<string, unknown>) => (
+              {(project?.characters ?? []).map((character) => (
                 <option key={String(character.id)} value={String(character.id)}>
                   {String(character.name ?? "")}
                 </option>
@@ -433,7 +433,7 @@ export function WorkspaceTab() {
               }
             >
               <option value="">To</option>
-              {(project?.characters ?? []).map((character: Record<string, unknown>) => (
+              {(project?.characters ?? []).map((character) => (
                 <option key={String(character.id)} value={String(character.id)}>
                   {String(character.name ?? "")}
                 </option>

@@ -60,7 +60,7 @@ export function CharacterProfilePanel({
 
   useEffect(() => {
     setForm(toForm(character));
-  }, [character?.id]);
+  }, [character]);
 
   if (!character) {
     return (

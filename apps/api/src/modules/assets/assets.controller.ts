@@ -36,6 +36,18 @@ export class AssetsController {
     return this.assets.generate(body);
   }
 
+  @Post("upload")
+  async upload(
+    @Body()
+    body: {
+      projectId: string;
+      dataUrl: string;
+      filename?: string;
+    }
+  ) {
+    return this.assets.upload(body);
+  }
+
   @Patch(":id/approve")
   approve(@Param("id") id: string) {
     return this.assets.approve(id);

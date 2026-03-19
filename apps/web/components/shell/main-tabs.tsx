@@ -30,8 +30,9 @@ export function MainTabs() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
+            type="button"
             className={`sm-tab-chip ${
-              activeTab === tab.key ? "sm-tab-chip sm-tab-chip-active" : ""
+              activeTab === tab.key ? "sm-tab-chip-active" : "sm-tab-chip-idle"
             }`}
           >
             {tab.label}

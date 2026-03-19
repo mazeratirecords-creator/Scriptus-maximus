@@ -30,6 +30,16 @@ export class ProjectsController {
     return this.projects.create(body);
   }
 
+  @Get(":id/export")
+  export(@Param("id") id: string) {
+    return this.projects.exportProject(id);
+  }
+
+  @Post("import")
+  import(@Body() body: unknown) {
+    return this.projects.importProject(body);
+  }
+
   @Patch(":id")
   update(@Param("id") id: string, @Body() body: UpdateProjectDto) {
     return this.projects.update(id, body);
