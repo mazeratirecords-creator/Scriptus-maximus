@@ -116,9 +116,9 @@ export function GlobalHeader({ onToggleSidebar, sidebarOpen }: GlobalHeaderProps
             <Image
               src="/roman-eagle.png"
               alt="Scriptus Maximus"
-              width={340}
-              height={130}
-              className="h-20 w-auto object-contain"
+              width={480}
+              height={180}
+              className="h-28 w-auto object-contain"
               priority
             />
           </button>
